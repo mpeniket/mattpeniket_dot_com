@@ -105,16 +105,19 @@ const ProfilePage: React.FC = () => {
   };
 
   const getButtonColor = (index: number): string => {
-    if (!navbarRef.current || !buttonRefs.current[index].current)
+    const navbarElement = navbarRef.current;
+    const buttonElement = buttonRefs.current[index]?.current;
+  
+    if (!navbarElement || !buttonElement) {
       return "primary.main";
-
-    const navbarWidth = navbarRef.current.offsetWidth;
-    const buttonWidth = buttonRefs.current[index].current.offsetWidth;
+    }
+  
+    const navbarWidth = navbarElement.offsetWidth;
+    const buttonWidth = buttonElement.offsetWidth;
     const buttonStartPosition = index * buttonWidth;
     const scrollPositionInNavbar = scrollProgress * navbarWidth;
-
     const buttonHalfwayPoint = buttonStartPosition + buttonWidth / 2;
-
+  
     return scrollPositionInNavbar > buttonHalfwayPoint
       ? "white"
       : "primary.main";
