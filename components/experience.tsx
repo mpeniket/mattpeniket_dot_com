@@ -28,7 +28,7 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
           November 2021 – September 2023
         </Typography>
         <Typography variant="body2" mt={2}>
-          Over this two-year period, I was employed as an RA. I ran three research studies involving {'>'}200 participants. I recruited participants, collected data, carried out data analysis, management, transformation, and visualisation (using SPSS Statistics, the 'R' statistical programming language), managed large datasets, contributed to academic papers for publication in peer-reviewed journals, trained interns, MSc students, research assistants and PhD rotation students.
+          Over this two-year period, I was employed as an RA. I ran three research studies involving {'>'}200 participants. I recruited participants, collected data, carried out data analysis, management, transformation, and visualisation (using SPSS Statistics, the &apos;R&apos; statistical programming language), managed large datasets, contributed to academic papers for publication in peer-reviewed journals, trained interns, MSc students, research assistants and PhD rotation students.
         </Typography>
       </Paper>
       <Paper elevation={0} sx={{ p: 2 }}>
