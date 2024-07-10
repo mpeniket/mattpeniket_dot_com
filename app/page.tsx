@@ -93,9 +93,17 @@ const ProfilePage: React.FC = () => {
   }, []);
 
   const scrollToSection = (index: number) => {
-    const yOffset = -100;
     const element = sectionRefs.current[index].current;
     if (element) {
+      const viewportHeight = window.innerHeight;
+      let yOffset;
+      
+      if (sections[index] === "projects") {
+        yOffset = -100;
+      } else {
+        yOffset = viewportHeight * 0.15 - 100;
+      }
+
       const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
@@ -198,7 +206,7 @@ const ProfilePage: React.FC = () => {
       >
         <Box
           sx={{
-            width: 150,
+            width: 200,
             height: 150,
             position: 'relative',
             // borderRadius: '50%',
@@ -211,7 +219,7 @@ const ProfilePage: React.FC = () => {
             alt="Matthew Peniket"
             layout="fill"
             objectFit="cover"
-            sizes="150px"
+            sizes="200px"
           />
         </Box>
         <Box>
@@ -337,7 +345,7 @@ const ProfilePage: React.FC = () => {
               bgcolor="background.paper"
               zIndex={1000}
             >
-              <Typography variant="h4" p={2} color="primary.main">
+              <Typography variant="h4" p={4} color="primary.main">
                 Matt Peniket
               </Typography>
               <AppBar
