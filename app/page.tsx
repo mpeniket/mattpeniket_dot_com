@@ -1,113 +1,421 @@
+"use client"
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import {
+  Box,
+  Typography,
+  Button,
+  Container,
+  AppBar,
+  Toolbar,
+  useMediaQuery,
+  Theme,
+  Drawer,
+  IconButton,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+  Link,
+  LinearProgress,
+} from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import Education from "@/components/education";
+import Experience from "@/components/experience";
+import Projects from "@/components/projects";
+import Publications from "@/components/publications";
+import Skills from "@/components/skills";
+import MailIcon from "@mui/icons-material/Mail";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 
-export default function Home() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm lg:flex">
-        <p className="fixed left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto  lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-          Get started by editing&nbsp;
-          <code className="font-mono font-bold">app/page.tsx</code>
-        </p>
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:h-auto lg:w-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{" "}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className="dark:invert"
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
-        </div>
-      </div>
+const sections = [
+  "education",
+  "skills",
+  "projects",
+  "experience",
+  "publications",
+] as const;
 
-      <div className="relative flex place-items-center before:absolute before:h-[300px] before:w-full sm:before:w-[480px] before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-full sm:after:w-[240px] after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700 before:dark:opacity-10 after:dark:from-sky-900 after:dark:via-[#0141ff] after:dark:opacity-40 before:lg:h-[360px] z-[-1]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
+const contactItems = [
+  {
+    icon: <MailIcon />,
+    text: 'mattpeniket_at_gmail_dot_com',
+  },
+  {
+    icon: <GitHubIcon />,
+    text: 'mpeniket',
+    href: 'https://github.com/mpeniket'
+  },
+  {
+    icon: <LinkedInIcon />,
+    text: 'matt-peniket-6a051318a',
+    href: 'https://www.linkedin.com/in/matt-peniket-6a051318a/'
+  }
+];
 
-      <div className="mb-32 grid text-center lg:max-w-5xl lg:w-full lg:mb-0 lg:grid-cols-4 lg:text-left">
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Docs{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Find in-depth information about Next.js features and API.
-          </p>
-        </a>
+type Section = (typeof sections)[number];
 
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Learn{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Learn about Next.js in an interactive course with&nbsp;quizzes!
-          </p>
-        </a>
+const ProfilePage: React.FC = () => {
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [activeSection, setActiveSection] = useState<Section>("education");
+  const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const [hoveredItem, setHoveredItem] = useState<number | null>(null);
 
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Templates{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Explore starter templates for Next.js.
-          </p>
-        </a>
-
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Deploy{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50 text-balance`}>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
+  const sectionRefs = useRef<Array<React.RefObject<HTMLDivElement>>>(
+    sections.map(() => React.createRef<HTMLDivElement>())
   );
-}
+  const navbarRef = useRef<HTMLDivElement>(null);
+  const buttonRefs = useRef<Array<React.RefObject<HTMLButtonElement>>>(
+    sections.map(() => React.createRef<HTMLButtonElement>())
+  );
+
+  const isMobile = useMediaQuery((theme: Theme) => theme.breakpoints.down("md"));
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = window.scrollY / totalHeight;
+      setScrollProgress(progress);
+
+      const currentScrollPosition = window.scrollY + 200;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sectionRefs.current[i].current;
+        if (section && section.offsetTop <= currentScrollPosition) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (index: number) => {
+    const yOffset = -100;
+    const element = sectionRefs.current[index].current;
+    if (element) {
+      const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+    if (isMobile) {
+      setDrawerOpen(false);
+    }
+  };
+
+  const getButtonColor = (index: number): string => {
+    if (!navbarRef.current || !buttonRefs.current[index].current)
+      return "primary.main";
+
+    const navbarWidth = navbarRef.current.offsetWidth;
+    const buttonWidth = buttonRefs.current[index].current.offsetWidth;
+    const buttonStartPosition = index * buttonWidth;
+    const scrollPositionInNavbar = scrollProgress * navbarWidth;
+
+    const buttonHalfwayPoint = buttonStartPosition + buttonWidth / 2;
+
+    return scrollPositionInNavbar > buttonHalfwayPoint
+      ? "white"
+      : "primary.main";
+  };
+
+  const renderNavigation = () => (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: isMobile ? "column" : "row",
+        width: "100%",
+      }}
+    >
+      {sections.map((section, index) => (
+        <Button
+          key={section}
+          ref={buttonRefs.current[index]}
+          sx={{
+            textTransform: "lowercase",
+            zIndex: 1,
+            flex: isMobile ? "none" : 1,
+            color: isMobile ? "primary.main" : getButtonColor(index),
+            "&:hover": {
+              color: "white",
+              backgroundColor: "primary.main",
+            },
+            transition: "color 0.3s, background-color 0.3s",
+            borderRadius: 0,
+          }}
+          onClick={() => scrollToSection(index)}
+        >
+          {section}
+        </Button>
+      ))}
+    </Box>
+  );
+
+  const handleMouseEnter = (index: number) => {
+    setHoveredItem(index);
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredItem(null);
+  };
+
+  const getItemStyle = (index: number) => ({
+    color: hoveredItem === index ? "primary.main" : "inherit",
+    transform: hoveredItem === index ? "translateY(-2px)" : "none",
+    transition: "color 0.3s, transform 0.3s",
+    "&:hover": {
+      backgroundColor: "transparent",
+    },
+  });
+
+  const renderMobileHeader = () => (
+    <Box
+      sx={{
+        position: 'relative',
+        height: 'auto',
+        padding: 3,
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        bgcolor: 'primary.main',
+        color: 'white',
+        borderBottom: 1,
+        borderColor: 'divider',
+      }}
+    >
+      <Box
+        sx={{
+          width: '100%',
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          mb: 2,
+        }}
+      >
+        <Box
+          sx={{
+            width: 150,
+            height: 150,
+            position: 'relative',
+            // borderRadius: '50%',
+            overflow: 'hidden',
+            mr: 3,
+          }}
+        >
+          <Image
+            src="/matt_peniket.jpeg"
+            alt="Matthew Peniket"
+            layout="fill"
+            objectFit="cover"
+            sizes="80px"
+          />
+        </Box>
+        <Box>
+          <Typography variant="h5" component="h1" gutterBottom color="inherit">
+            Matt Peniket
+          </Typography>
+          {/* <Typography variant="subtitle1" color="rgba(255, 255, 255, 0.7)">
+            Subtitle
+          </Typography> */}
+        </Box>
+      </Box>
+
+    </Box>
+  );
+
+  const renderMobileNavigation = () => (
+    <AppBar position="sticky" color="default" elevation={0} sx={{ bgcolor: 'background.paper' }}>
+      <Toolbar sx={{ justifyContent: 'space-between', minHeight: '48px' }}>
+        <IconButton
+          edge="start"
+          color="inherit"
+          aria-label="menu"
+          onClick={() => setDrawerOpen(true)}
+          sx={{ color: 'text.primary', borderRadius: 0,}}
+        >
+          <MenuIcon />
+        </IconButton>
+        <Box width={24} />
+      </Toolbar>
+      <LinearProgress 
+        variant="determinate" 
+        value={scrollProgress * 100} 
+        sx={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 3,
+          '& .MuiLinearProgress-bar': {
+            backgroundColor: 'primary.main',
+          },
+        }}
+      />
+    </AppBar>
+  );
+  return (
+    <Box display="flex" flexDirection={isMobile ? "column" : "row"} minHeight="100vh">
+      {isMobile ? (
+        <>
+          {renderMobileHeader()}
+          {renderMobileNavigation()}
+          <Container>
+            <Box py={4}>
+              <List>
+                {contactItems.map((item, index) => (
+                  <ListItem
+                    key={index}
+                    component={Link}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onMouseEnter={() => handleMouseEnter(index)}
+                    onMouseLeave={handleMouseLeave}
+                    sx={getItemStyle(index)}
+                  >
+                    <ListItemIcon sx={{ color: 'inherit', minWidth: '40px' }}>
+                      {React.cloneElement(item.icon, {
+                        color: hoveredItem === index ? "primary" : "inherit",
+                      })}
+                    </ListItemIcon>
+                    <ListItemText primary={item.text} />
+                  </ListItem>
+                ))}
+              </List>
+            </Box>
+            <Education isMobile={isMobile} sectionRef={sectionRefs.current[0]} />
+            <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
+            <Projects isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
+            <Experience isMobile={isMobile} sectionRef={sectionRefs.current[3]} />
+            <Publications isMobile={isMobile} sectionRef={sectionRefs.current[4]} />
+          </Container>
+          <Drawer
+            anchor="left"
+            open={drawerOpen}
+            onClose={() => setDrawerOpen(false)}
+          >
+            {renderNavigation()}
+          </Drawer>
+        </>
+      ) : (
+        <>
+          <Box
+            width="50%"
+            bgcolor="primary.main"
+            display="flex"
+            flexDirection="column"
+            justifyContent="center"
+            alignItems="center"
+            p={4}
+            position="fixed"
+            height="100vh"
+          >
+            <Box position="relative" width="70%" paddingTop="70%" overflow="hidden">
+              <Image
+                src="/matt_peniket.jpeg"
+                alt="Matthew Peniket"
+                layout="fill"
+                objectFit="contain"
+                sizes="35vw"
+              />
+            </Box>
+          </Box>
+          <Box
+            width="50%"
+            marginLeft="50%"
+            overflow="auto"
+          >
+            <Box
+              position="fixed"
+              top={0}
+              right={0}
+              width="50%"
+              bgcolor="background.paper"
+              zIndex={1000}
+            >
+              <Typography variant="h4" p={2} color="primary.main">
+                Matt Peniket
+              </Typography>
+              <AppBar
+                position="static"
+                color="transparent"
+                elevation={0}
+                ref={navbarRef}
+              >
+                <Toolbar
+                  sx={{ position: "relative", justifyContent: "space-between" }}
+                >
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      left: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: `${scrollProgress * 100}%`,
+                      bgcolor: "primary.main",
+                      transition: "width 0.1s",
+                    }}
+                  />
+                  {renderNavigation()}
+                </Toolbar>
+              </AppBar>
+            </Box>
+            <Container sx={{ pt: "200px" }}>
+              <Box
+                minHeight="50vh"
+                display="flex"
+                flexDirection="column"
+                justifyContent="center"
+              >
+                {/* <Typography variant="h5" color="text.secondary" mb={4}>
+                  Subtitle
+                </Typography> */}
+                <List>
+                  {contactItems.map((item, index) => (
+                    <ListItem
+                      key={index}
+                      component={Link}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => handleMouseEnter(index)}
+                      onMouseLeave={handleMouseLeave}
+                      sx={{
+                        ...getItemStyle(index),
+                        display: "flex",
+                        alignItems: "center",
+                        textDecoration: "none",
+                        "&:hover": {
+                          textDecoration: "none",
+                        },
+                      }}
+                    >
+                      <ListItemIcon sx={{ color: "inherit", minWidth: "40px" }}>
+                        {React.cloneElement(item.icon, {
+                          color: hoveredItem === index ? "primary" : "inherit",
+                        })}
+                      </ListItemIcon>
+                      <ListItemText
+                        primary={
+                          <Typography variant="body1">{item.text}</Typography>
+                        }
+                      />
+                    </ListItem>
+                  ))}
+                </List>
+              </Box>
+              <Education isMobile={isMobile} sectionRef={sectionRefs.current[0]} />
+              <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
+              <Projects isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
+              <Experience isMobile={isMobile} sectionRef={sectionRefs.current[3]} />
+              <Publications isMobile={isMobile} sectionRef={sectionRefs.current[4]} />
+            </Container>
+          </Box>
+        </>
+      )}
+    </Box>
+  );
+};
+
+export default ProfilePage;
