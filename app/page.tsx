@@ -40,7 +40,7 @@ const sections = [
 const contactItems = [
   {
     icon: <MailIcon />,
-    text: 'mattpeniket_at_gmail_dot_com',
+    text: 'mattpeniket at gmail dot com',
   },
   {
     icon: <GitHubIcon />,
