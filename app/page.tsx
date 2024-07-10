@@ -211,11 +211,11 @@ const ProfilePage: React.FC = () => {
             alt="Matthew Peniket"
             layout="fill"
             objectFit="cover"
-            sizes="80px"
+            sizes="150px"
           />
         </Box>
         <Box>
-          <Typography variant="h5" component="h1" gutterBottom color="inherit">
+          <Typography variant="h5" component="h1" color="inherit">
             Matt Peniket
           </Typography>
           {/* <Typography variant="subtitle1" color="rgba(255, 255, 255, 0.7)">
