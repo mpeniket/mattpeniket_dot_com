@@ -189,9 +189,9 @@ const ProfilePage: React.FC = () => {
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        bgcolor: 'primary.main',
-        color: 'white',
-        borderBottom: 1,
+        bgcolor: 'white',
+        color: 'primary.main',
+        borderBottom: 0,
         borderColor: 'divider',
       }}
     >
@@ -206,8 +206,8 @@ const ProfilePage: React.FC = () => {
       >
         <Box
           sx={{
-            width: 200,
-            height: 150,
+            width: 300,
+            height: 200,
             position: 'relative',
             // borderRadius: '50%',
             overflow: 'hidden',
@@ -219,11 +219,11 @@ const ProfilePage: React.FC = () => {
             alt="Matthew Peniket"
             layout="fill"
             objectFit="cover"
-            sizes="200px"
+            sizes="300px"
           />
         </Box>
         <Box>
-          <Typography variant="h5" component="h1" color="inherit">
+          <Typography variant="h4" color="inherit" sx = {{fontWeight: 'light'}}>
             Matt Peniket
           </Typography>
           {/* <Typography variant="subtitle1" color="rgba(255, 255, 255, 0.7)">
@@ -234,20 +234,27 @@ const ProfilePage: React.FC = () => {
 
     </Box>
   );
-
   const renderMobileNavigation = () => (
-    <AppBar position="sticky" color="default" elevation={0} sx={{ bgcolor: 'background.paper' }}>
+    <AppBar 
+      position="sticky" 
+      elevation={0} 
+      sx={{ 
+        bgcolor: 'primary.main',
+        borderTop: 'none'
+      }}
+    >
       <Toolbar sx={{ justifyContent: 'space-between', minHeight: '48px' }}>
         <IconButton
           edge="start"
-          color="inherit"
           aria-label="menu"
           onClick={() => setDrawerOpen(true)}
-          sx={{ color: 'text.primary', borderRadius: 0,}}
+          sx={{ 
+            color: 'white',
+            borderRadius: 0,
+          }}
         >
           <MenuIcon />
         </IconButton>
-        <Box width={24} />
       </Toolbar>
       <LinearProgress 
         variant="determinate" 
@@ -269,8 +276,8 @@ const ProfilePage: React.FC = () => {
     <Box display="flex" flexDirection={isMobile ? "column" : "row"} minHeight="100vh">
       {isMobile ? (
         <>
-          {renderMobileHeader()}
           {renderMobileNavigation()}
+          {renderMobileHeader()}
           <Container>
             <Box py={4}>
               <List>
