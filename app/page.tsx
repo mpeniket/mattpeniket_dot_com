@@ -352,7 +352,7 @@ const ProfilePage: React.FC = () => {
               bgcolor="background.paper"
               zIndex={1000}
             >
-              <Typography variant="h4" p={4} color="primary.main">
+              <Typography variant="h4" p={4} color="primary.main" sx = {{fontWeight: 'light'}}>
                 Matt Peniket
               </Typography>
               <AppBar
