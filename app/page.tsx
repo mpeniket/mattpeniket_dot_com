@@ -99,7 +99,7 @@ const ProfilePage: React.FC = () => {
       let yOffset;
       
       if (sections[index] === "projects") {
-        yOffset = -100;
+        yOffset = -200;
       } else {
         yOffset = viewportHeight * 0.15 - 100;
       }
