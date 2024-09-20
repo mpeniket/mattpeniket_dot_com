@@ -25,13 +25,13 @@ const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
           Programming Languages
         </Typography>
         <Typography paragraph>
-          Python, JavaScript, SQL, HTML, CSS
+          Python, JavaScript, TypeScript, SQL, HTML, CSS
         </Typography>
         <Typography variant="subtitle1" fontWeight="bold" mb={1}>
-          Technologies
+          Technologies, Libraries, Frameworks
         </Typography>
         <Typography>
-          React, Next.js, Postgres, Scikit-Learn, TensorFlow, Keras
+          React, Next.js, MongoDB, Azure AI, Postgres, Scikit-Learn, TensorFlow, Keras
         </Typography>
       </Paper>
     </Box>
