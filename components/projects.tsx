@@ -1,5 +1,12 @@
-import React from 'react';
-import { Box, Typography, List, ListItem, ListItemText, Link } from '@mui/material';
+import React from "react";
+import {
+  Box,
+  Typography,
+  List,
+  ListItem,
+  ListItemText,
+  Link,
+} from "@mui/material";
 
 interface ProjectsProps {
   isMobile: boolean;
@@ -15,6 +22,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
       flexDirection="column"
       justifyContent="center"
       py={isMobile ? 4 : 0}
+      mt={5}
     >
       <Typography variant="h6" fontWeight="bold" mb={3}>
         Projects
@@ -25,13 +33,27 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
             primary="Microsoft Summer Project – AI Engineering / Web Application Development"
             secondary={
               <>
-                <Typography component="span" variant="body2" color="text.primary">
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.primary"
+                >
                   May 2024-present
                 </Typography>
                 <br />
-                Building with TypeScript, React, Next.js, MongoDB, Microsoft Azure AI products.
+                Building with TypeScript, React, Next.js, MongoDB, Microsoft
+                Azure AI products.
                 <br />
-                Supervised by Lee Stott, Principal Cloud Advocate, Microsoft, and Dr Yun Fu, UCL.
+                Supervised by Lee Stott, Principal Cloud Advocate, Microsoft,
+                and Dr Yun Fu, UCL.
+                <br />
+                <Link
+                  href="https://youtu.be/t5eiNkla0EM"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Video Demo
+                </Link>
               </>
             }
           />
@@ -41,11 +63,15 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
             primary="This website!"
             secondary={
               <>
-                <Typography component="span" variant="body2" color="text.primary">
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.primary"
+                >
                   July 2024
                 </Typography>
                 <br />
-                Built with React, Next.js, JavaScript.
+                Built with React, Next.js, TypeScript.
                 <br />
               </>
             }
@@ -56,7 +82,11 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
             primary="MotionInput Games website"
             secondary={
               <>
-                <Typography component="span" variant="body2" color="text.primary">
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.primary"
+                >
                   Jan-April 2024 – for MotionInput Games Ltd.
                 </Typography>
                 <br />
@@ -64,7 +94,11 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                 <br />
                 Grade: Distinction
                 <br />
-                <Link href="https://motioninputgames.com" target="_blank" rel="noopener noreferrer">
+                <Link
+                  href="https://motioninputgames.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   motioninputgames.com
                 </Link>
                 {/* , <Link href="#" target="_blank" rel="noopener noreferrer">Video</Link> */}
@@ -77,14 +111,63 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
             primary="Mental Health Management Platform"
             secondary={
               <>
-                <Typography component="span" variant="body2" color="text.primary">
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.primary"
+                >
                   Feb-April 2024
                 </Typography>
                 <br />
-                For the software engineering module within my CS MSc. Software architecture designed with UML. UI / prototype built in Figma.
+                EHR system for psychaitric care designed for the Software Engineering module within my CS MSc. Software system designed with UML and prototype developed in Figma.
                 <br />
                 Grade: Distinction
                 <br />
+                <Link
+                  href="https://mediacentral.ucl.ac.uk/Play/110013"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Video Demo
+                </Link>
+              </>
+            }
+          />
+        </ListItem>
+        
+        <ListItem>
+          <ListItemText
+            primary="Aurora"
+            secondary={
+              <>
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.primary"
+                >
+                  Feb-April 2024
+                </Typography>
+                <br />
+                For the Tech Entrepreneurship module within my CS MSc. Figma
+                Prototype.
+                <br />
+                Grade: Distinction
+                <br />
+                <Link
+                  href="https://www.aurora-health.uk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  aurora-health.uk
+                </Link>
+                <br />
+                <Link
+                  href="https://www.youtube.com/watch?v=0v5xVxbPxoU"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Video Demo
+                </Link>
                 {/* <Link href="#" target="_blank" rel="noopener noreferrer">Video</Link> */}
               </>
             }
@@ -95,12 +178,25 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
             primary="ClinScribe"
             secondary={
               <>
-                <Typography component="span" variant="body2" color="text.primary">
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.primary"
+                >
                   Feb 2024 – UCL-FHIR hackathon 2024 (with Roche & GOSH)
                 </Typography>
                 <br />
-                An LLM proof-of-concept web tool for converting a clinical consultation to a clinical letter and JSON format for electronic health records. Built with Python.
+                An LLM proof-of-concept web tool for converting a clinical
+                consultation to a clinical letter and JSON format for electronic
+                health records. Built with Python, Flask, HTML, and CSS.
                 <br />
+                <Link
+                  href="https://youtu.be/DVBFQOtbaOk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Video Demo
+                </Link>
                 {/* <Link href="#" target="_blank" rel="noopener noreferrer">Video</Link> */}
               </>
             }
@@ -111,14 +207,26 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
             primary="BidHouse"
             secondary={
               <>
-                <Typography component="span" variant="body2" color="text.primary">
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.primary"
+                >
                   Nov-Dec 2023
                 </Typography>
                 <br />
-                Fully-featured auction website for the databases module within my CS MSc. Built with PHP, HTML, CSS and SQL.
+                Fully-featured auction website for the databases module within
+                my CS MSc. Built with PHP, HTML, CSS and SQL.
                 <br />
                 Grade: Distinction
                 <br />
+                <Link
+                  href="https://youtu.be/Iu5Ea52wA7g"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Video Demo
+                </Link>
                 {/* <Link href="#" target="_blank" rel="noopener noreferrer">Video</Link> */}
               </>
             }
@@ -129,15 +237,20 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
             primary="Refugee Management system"
             secondary={
               <>
-                <Typography component="span" variant="body2" color="text.primary">
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.primary"
+                >
                   Nov-Dec 2023
                 </Typography>
                 <br />
-                For the programming module within my CS MSc. Built with Python and tkinter.
+                For the programming module within my CS MSc. Built with Python
+                and tkinter.
                 <br />
                 Grade: Merit
                 <br />
-                {/* <Link href="#" target="_blank" rel="noopener noreferrer">Video</Link> */}
+                <Link href="https://mediacentral.ucl.ac.uk/Play/105823" target="_blank" rel="noopener noreferrer">Video Demo</Link>
               </>
             }
           />
