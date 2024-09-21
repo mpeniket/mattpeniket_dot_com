@@ -56,6 +56,11 @@ const contactItems = [
 
 type Section = (typeof sections)[number];
 
+interface ButtonColors {
+  color: string,
+  backgroundColor?: string,
+}
+
 const ProfilePage: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [activeSection, setActiveSection] = useState<Section>("education");
@@ -95,13 +100,10 @@ const ProfilePage: React.FC = () => {
   const scrollToSection = (index: number) => {
     const element = sectionRefs.current[index].current;
     if (element) {
-      const viewportHeight = window.innerHeight;
-      let yOffset;
+      let yOffset = -75;
       
       if (sections[index] === "projects") {
         yOffset = -200;
-      } else {
-        yOffset = viewportHeight * 0.15 - 100;
       }
 
       const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
@@ -112,23 +114,19 @@ const ProfilePage: React.FC = () => {
     }
   };
 
-  const getButtonColor = (index: number): string => {
-    const navbarElement = navbarRef.current;
-    const buttonElement = buttonRefs.current[index]?.current;
-  
-    if (!navbarElement || !buttonElement) {
-      return "primary.main";
+
+
+  const getButtonColor = (index: number): ButtonColors => {
+    if (activeSection !== sections[index]) {
+      return {
+        color: "primary.main",
+      };
+    } else {
+      return {
+        color: "primary.main",
+        backgroundColor: "white"
+      };
     }
-  
-    const navbarWidth = navbarElement.offsetWidth;
-    const buttonWidth = buttonElement.offsetWidth;
-    const buttonStartPosition = index * buttonWidth;
-    const scrollPositionInNavbar = scrollProgress * navbarWidth;
-    const buttonHalfwayPoint = buttonStartPosition + buttonWidth / 2;
-  
-    return scrollPositionInNavbar > buttonHalfwayPoint
-      ? "white"
-      : "primary.main";
   };
 
   const renderNavigation = () => (
@@ -352,7 +350,7 @@ const ProfilePage: React.FC = () => {
               bgcolor="background.paper"
               zIndex={1000}
             >
-              <Typography variant="h4" p={4} color="primary.main" sx = {{fontWeight: 'light'}}>
+              <Typography variant="h4" p={4} color="primary.main">
                 Matt Peniket
               </Typography>
               <AppBar
