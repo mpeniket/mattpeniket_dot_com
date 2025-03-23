@@ -21,6 +21,21 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
       </Typography>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
         <Typography variant="subtitle1" fontWeight="bold">
+          Full Stack Engineer
+        </Typography>
+        <Typography>UCL Clinical Psychopharmacology Unit</Typography>
+        <Typography color="text.secondary">
+          January 2025 – Present
+        </Typography>
+        <Typography variant="body2" mt={2}>
+          AWS-focussed Full Stack Engineer within 'Storm' Reply.
+        </Typography>
+        <br />
+          Python, Docker, AWS, Kubernetes, GitHub Actions
+        <br />
+      </Paper>
+      <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
+        <Typography variant="subtitle1" fontWeight="bold">
           Research Assistant
         </Typography>
         <Typography>UCL Clinical Psychopharmacology Unit</Typography>
