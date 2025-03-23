@@ -21,7 +21,7 @@ interface MouseTrailProps {
 const MouseTrail: React.FC<MouseTrailProps> = ({
   primaryColor = '#002fa7',
   secondaryColor = '#ffffff',
-  emissionRate = 80,
+  emissionRate = 200,
   particleLifespan = 600
 }) => {
   const [particles, setParticles] = useState<Particle[]>([]);
