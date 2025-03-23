@@ -31,7 +31,7 @@ const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
           Technologies, Libraries, Frameworks
         </Typography>
         <Typography>
-          React, Next.js, MongoDB, Azure AI, Postgres, Scikit-Learn, TensorFlow, Keras
+          React, Next.js, MongoDB, Postgres, Scikit-Learn, TensorFlow, Keras, Docker, AWS
         </Typography>
       </Paper>
     </Box>

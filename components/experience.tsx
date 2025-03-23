@@ -31,7 +31,7 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
           AWS-focussed Full Stack Engineer within &apos;Storm&apos; Reply.
         </Typography>
         <br />
-          Python, Docker, AWS, Kubernetes, GitHub Actions
+          Python, Docker, AWS, GitHub Actions
         <br />
       </Paper>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
