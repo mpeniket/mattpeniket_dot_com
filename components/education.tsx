@@ -25,7 +25,7 @@ const Education: React.FC<EducationProps> = ({ isMobile, sectionRef }) => {
         </Typography>
         <Typography>University College London</Typography>
         <Typography color="text.secondary">
-          2024 (Finished, Grade Pending)
+          2024 (Distinction)
         </Typography>
       </Paper>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
