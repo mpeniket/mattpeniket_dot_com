@@ -3,7 +3,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import theme from './styles/theme';
 import { Analytics } from "@vercel/analytics/react"
-import MouseTrail from '../components/MouseTrail';
+import MouseTrail from '@/components/mousetrail';
 
 export const metadata: Metadata = {
   title: 'Matt Peniket',
@@ -21,7 +21,7 @@ export default function RootLayout({
         <ThemeProvider theme={theme}>
           <Analytics />
           <CssBaseline />
-          <MouseTrail primaryColor={theme.palette.primary.main} secondaryColor="#ffffff" />
+          <MouseTrail primaryColor="#002fa7"  secondaryColor="#ffffff" />
           {children}
         </ThemeProvider>
       </body>
