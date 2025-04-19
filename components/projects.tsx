@@ -38,7 +38,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                   variant="body2"
                   color="text.primary"
                 >
-                  May 2024-present
+                  May-September 2024
                 </Typography>
                 <br />
                 Building with TypeScript, React, Next.js, MongoDB, Microsoft
@@ -87,7 +87,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                   variant="body2"
                   color="text.primary"
                 >
-                  Jan-April 2024 – for MotionInput Games Ltd.
+                  January-April 2024 – for MotionInput Games Ltd.
                 </Typography>
                 <br />
                 Built with React, Node.js, Next.js, Postgres, JavaScript, Figma.
@@ -116,7 +116,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                   variant="body2"
                   color="text.primary"
                 >
-                  Feb-April 2024
+                  February-April 2024
                 </Typography>
                 <br />
                 EHR system for psychaitric care designed for the Software Engineering module within my CS MSc. Software system designed with UML and prototype developed in Figma.
@@ -183,7 +183,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                   variant="body2"
                   color="text.primary"
                 >
-                  Feb 2024 – UCL-FHIR hackathon 2024 (with Roche & GOSH)
+                  February 2024 – UCL-FHIR hackathon 2024 (with Roche & GOSH)
                 </Typography>
                 <br />
                 An LLM proof-of-concept web tool for converting a clinical
@@ -212,7 +212,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                   variant="body2"
                   color="text.primary"
                 >
-                  Nov-Dec 2023
+                  November-December 2023
                 </Typography>
                 <br />
                 Fully-featured auction website for the databases module within
@@ -242,7 +242,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                   variant="body2"
                   color="text.primary"
                 >
-                  Nov-Dec 2023
+                  November-December 2023
                 </Typography>
                 <br />
                 For the programming module within my CS MSc. Built with Python
