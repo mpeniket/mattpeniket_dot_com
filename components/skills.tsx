@@ -78,7 +78,7 @@ const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
         viewport={{ once: true, amount: 0.1 }}
         variants={containerVariants}
       >
-        <Typography variant="h6" fontWeight="light" mb={3}>
+        <Typography variant="h6" mb={3}>
           Skills
         </Typography>
 
