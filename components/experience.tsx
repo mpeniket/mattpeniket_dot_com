@@ -28,7 +28,9 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
           January 2025 – Present
         </Typography>
         <Typography variant="body2" mt={2}>
-          AWS-focussed Full Stack Engineer within &apos;Storm&apos; Reply.  Python, Docker, AWS, GitHub Actions
+          AWS-focussed Full Stack Engineer within &apos;Storm&apos; Reply.  
+          <br/>
+          Python, Docker, AWS, GitHub Actions.
         </Typography>
       </Paper>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
