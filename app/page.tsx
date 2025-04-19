@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
@@ -40,25 +40,25 @@ const sections = [
 const contactItems = [
   {
     icon: <MailIcon />,
-    text: 'mattpeniket at gmail dot com',
+    text: "mattpeniket at gmail dot com",
   },
   {
     icon: <GitHubIcon />,
-    text: 'mpeniket',
-    href: 'https://github.com/mpeniket'
+    text: "mpeniket",
+    href: "https://github.com/mpeniket",
   },
   {
     icon: <LinkedInIcon />,
-    text: 'matt-peniket-6a051318a',
-    href: 'https://www.linkedin.com/in/matt-peniket-6a051318a/'
-  }
+    text: "matt-peniket-6a051318a",
+    href: "https://www.linkedin.com/in/matt-peniket-6a051318a/",
+  },
 ];
 
 type Section = (typeof sections)[number];
 
 interface ButtonColors {
-  color: string,
-  backgroundColor?: string,
+  color: string;
+  backgroundColor?: string;
 }
 
 const ProfilePage: React.FC = () => {
@@ -75,11 +75,14 @@ const ProfilePage: React.FC = () => {
     sections.map(() => React.createRef<HTMLButtonElement>())
   );
 
-  const isMobile = useMediaQuery((theme: Theme) => theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down("md")
+  );
 
   useEffect(() => {
     const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const totalHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
       const progress = window.scrollY / totalHeight;
       setScrollProgress(progress);
 
@@ -101,7 +104,7 @@ const ProfilePage: React.FC = () => {
     const element = sectionRefs.current[index].current;
     if (element) {
       let yOffset = -75;
-      
+
       if (sections[index] === "projects") {
         yOffset = -200;
       }
@@ -114,8 +117,6 @@ const ProfilePage: React.FC = () => {
     }
   };
 
-
-
   const getButtonColor = (index: number): ButtonColors => {
     if (activeSection !== sections[index]) {
       return {
@@ -124,7 +125,7 @@ const ProfilePage: React.FC = () => {
     } else {
       return {
         color: "primary.main",
-        backgroundColor: "white"
+        backgroundColor: "white",
       };
     }
   };
@@ -181,24 +182,24 @@ const ProfilePage: React.FC = () => {
   const renderMobileHeader = () => (
     <Box
       sx={{
-        position: 'relative',
-        height: 'auto',
+        position: "relative",
+        height: "auto",
         padding: 3,
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        bgcolor: 'white',
-        color: 'primary.main',
+        overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+        bgcolor: "white",
+        color: "primary.main",
         borderBottom: 0,
-        borderColor: 'divider',
+        borderColor: "divider",
       }}
     >
       <Box
         sx={{
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'center',
+          width: "100%",
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
           mb: 2,
         }}
       >
@@ -206,9 +207,9 @@ const ProfilePage: React.FC = () => {
           sx={{
             width: 300,
             height: 200,
-            position: 'relative',
+            position: "relative",
             // borderRadius: '50%',
-            overflow: 'hidden',
+            overflow: "hidden",
             mr: 3,
           }}
         >
@@ -221,7 +222,7 @@ const ProfilePage: React.FC = () => {
           />
         </Box>
         <Box>
-          <Typography variant="h4" color="inherit" sx = {{fontWeight: 'light'}}>
+          <Typography variant="h4" color="white" fontWeight={"light"}>
             Matt Peniket
           </Typography>
           {/* <Typography variant="subtitle1" color="rgba(255, 255, 255, 0.7)">
@@ -229,49 +230,52 @@ const ProfilePage: React.FC = () => {
           </Typography> */}
         </Box>
       </Box>
-
     </Box>
   );
   const renderMobileNavigation = () => (
-    <AppBar 
-      position="sticky" 
-      elevation={0} 
-      sx={{ 
-        bgcolor: 'primary.main',
-        borderTop: 'none'
+    <AppBar
+      position="sticky"
+      elevation={0}
+      sx={{
+        bgcolor: "primary.main",
+        borderTop: "none",
       }}
     >
-      <Toolbar sx={{ justifyContent: 'space-between', minHeight: '48px' }}>
+      <Toolbar sx={{ justifyContent: "space-between", minHeight: "48px" }}>
         <IconButton
           edge="start"
           aria-label="menu"
           onClick={() => setDrawerOpen(true)}
-          sx={{ 
-            color: 'white',
+          sx={{
+            color: "white",
             borderRadius: 0,
           }}
         >
           <MenuIcon />
         </IconButton>
       </Toolbar>
-      <LinearProgress 
-        variant="determinate" 
-        value={scrollProgress * 100} 
+      <LinearProgress
+        variant="determinate"
+        value={scrollProgress * 100}
         sx={{
-          position: 'absolute',
+          position: "absolute",
           bottom: 0,
           left: 0,
           right: 0,
           height: 3,
-          '& .MuiLinearProgress-bar': {
-            backgroundColor: 'primary.main',
+          "& .MuiLinearProgress-bar": {
+            backgroundColor: "primary.main",
           },
         }}
       />
     </AppBar>
   );
   return (
-    <Box display="flex" flexDirection={isMobile ? "column" : "row"} minHeight="100vh">
+    <Box
+      display="flex"
+      flexDirection={isMobile ? "column" : "row"}
+      minHeight="100vh"
+    >
       {isMobile ? (
         <>
           {renderMobileNavigation()}
@@ -290,7 +294,7 @@ const ProfilePage: React.FC = () => {
                     onMouseLeave={handleMouseLeave}
                     sx={getItemStyle(index)}
                   >
-                    <ListItemIcon sx={{ color: 'inherit', minWidth: '40px' }}>
+                    <ListItemIcon sx={{ color: "inherit", minWidth: "40px" }}>
                       {React.cloneElement(item.icon, {
                         color: hoveredItem === index ? "primary" : "inherit",
                       })}
@@ -300,11 +304,20 @@ const ProfilePage: React.FC = () => {
                 ))}
               </List>
             </Box>
-            <Education isMobile={isMobile} sectionRef={sectionRefs.current[0]} />
+            <Education
+              isMobile={isMobile}
+              sectionRef={sectionRefs.current[0]}
+            />
             <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
             <Projects isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
-            <Experience isMobile={isMobile} sectionRef={sectionRefs.current[3]} />
-            <Publications isMobile={isMobile} sectionRef={sectionRefs.current[4]} />
+            <Experience
+              isMobile={isMobile}
+              sectionRef={sectionRefs.current[3]}
+            />
+            <Publications
+              isMobile={isMobile}
+              sectionRef={sectionRefs.current[4]}
+            />
           </Container>
           <Drawer
             anchor="left"
@@ -327,7 +340,23 @@ const ProfilePage: React.FC = () => {
             position="fixed"
             height="100vh"
           >
-            <Box position="relative" width="70%" paddingTop="70%" overflow="hidden">
+            <Box
+              sx={{
+                position: "absolute",
+                top: (theme) => theme.spacing(3),
+                left: (theme) => theme.spacing(4),
+              }}
+            >
+              <Typography variant="h5" color="white">
+                Matt Peniket
+              </Typography>
+            </Box>
+            <Box
+              position="relative"
+              width="60%"
+              paddingTop="70%"
+              overflow="hidden"
+            >
               <Image
                 src="/matt_peniket.jpeg"
                 alt="Matthew Peniket"
@@ -337,11 +366,7 @@ const ProfilePage: React.FC = () => {
               />
             </Box>
           </Box>
-          <Box
-            width="50%"
-            marginLeft="50%"
-            overflow="auto"
-          >
+          <Box width="50%" marginLeft="50%" overflow="auto">
             <Box
               position="fixed"
               top={0}
@@ -350,9 +375,6 @@ const ProfilePage: React.FC = () => {
               bgcolor="background.paper"
               zIndex={1000}
             >
-              <Typography variant="h4" p={4} color="primary.main">
-                Matt Peniket
-              </Typography>
               <AppBar
                 position="static"
                 color="transparent"
@@ -421,11 +443,23 @@ const ProfilePage: React.FC = () => {
                   ))}
                 </List>
               </Box>
-              <Education isMobile={isMobile} sectionRef={sectionRefs.current[0]} />
+              <Education
+                isMobile={isMobile}
+                sectionRef={sectionRefs.current[0]}
+              />
               <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
-              <Projects isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
-              <Experience isMobile={isMobile} sectionRef={sectionRefs.current[3]} />
-              <Publications isMobile={isMobile} sectionRef={sectionRefs.current[4]} />
+              <Projects
+                isMobile={isMobile}
+                sectionRef={sectionRefs.current[2]}
+              />
+              <Experience
+                isMobile={isMobile}
+                sectionRef={sectionRefs.current[3]}
+              />
+              <Publications
+                isMobile={isMobile}
+                sectionRef={sectionRefs.current[4]}
+              />
             </Container>
           </Box>
         </>
