@@ -19,7 +19,7 @@ const Publications: React.FC<PublicationsProps> = ({
       justifyContent="center"
       py={isMobile ? 4 : 0}
     >
-      <Typography variant="h6" fontWeight="bold" mb={3}>
+      <Typography variant="h6" mb={3}>
         Publications
       </Typography>
       <List>
