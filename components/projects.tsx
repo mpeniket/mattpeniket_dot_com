@@ -24,7 +24,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
       py={isMobile ? 4 : 0}
       mt={5}
     >
-      <Typography variant="h6" fontWeight="bold" mb={3}>
+      <Typography variant="h6" mb={3}>
         Projects
       </Typography>
       <List>
