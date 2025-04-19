@@ -16,28 +16,24 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
       justifyContent="center"
       py={isMobile ? 4 : 0}
     >
-      <Typography variant="h6" fontWeight="bold" mb={3}>
+      <Typography variant="h6" mb={3}>
         Experience
       </Typography>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
-        <Typography variant="subtitle1" fontWeight="bold">
-          Full Stack Engineer
+        <Typography variant="subtitle1" >
+          Full Stack Engineer, Reply
         </Typography>
-        <Typography>Reply</Typography>
         <Typography color="text.secondary">
           January 2025 – Present
         </Typography>
         <Typography variant="body2" mt={2}>
-          AWS-focussed Full Stack Engineer within &apos;Storm&apos; Reply.  
-          <br/>
-          Python, Docker, AWS, GitHub Actions.
+          AWS-focussed Full Stack Engineer within &apos;Storm&apos; Reply.  Python, Docker, AWS, GitHub Actions.
         </Typography>
       </Paper>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
-        <Typography variant="subtitle1" fontWeight="bold">
-          Research Assistant
+        <Typography variant="subtitle1" >
+          Research Assistant, UCL Clinical Psychopharmacology Unit
         </Typography>
-        <Typography>UCL Clinical Psychopharmacology Unit</Typography>
         <Typography color="text.secondary">
           November 2021 – September 2023
         </Typography>
@@ -46,7 +42,7 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
         </Typography>
       </Paper>
       <Paper elevation={0} sx={{ p: 2 }}>
-        <Typography variant="subtitle1" fontWeight="bold">
+        <Typography variant="subtitle1">
             British Association for Psychopharmacology (BAP) Summer Research Intern
         </Typography>
         <Typography>UCL Clinical Psychopharmacology Unit</Typography>
