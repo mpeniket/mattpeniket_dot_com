@@ -23,16 +23,13 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
         <Typography variant="subtitle1" fontWeight="bold">
           Full Stack Engineer
         </Typography>
-        <Typography>UCL Clinical Psychopharmacology Unit</Typography>
+        <Typography>Reply</Typography>
         <Typography color="text.secondary">
           January 2025 – Present
         </Typography>
         <Typography variant="body2" mt={2}>
-          AWS-focussed Full Stack Engineer within &apos;Storm&apos; Reply.
+          AWS-focussed Full Stack Engineer within &apos;Storm&apos; Reply.  Python, Docker, AWS, GitHub Actions
         </Typography>
-        <br />
-          Python, Docker, AWS, GitHub Actions
-        <br />
       </Paper>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
         <Typography variant="subtitle1" fontWeight="bold">
