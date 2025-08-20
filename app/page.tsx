@@ -28,7 +28,7 @@ import Skills from "@/components/skills";
 import MailIcon from "@mui/icons-material/Mail";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import profilePic from "@/public/matt_peniket_v2.jpg"; 
+import profilePic from "@/public/matt_peniket_v2.jpeg"; 
 
 const sections = [
   "education",
