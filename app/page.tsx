@@ -25,6 +25,7 @@ import Experience from "@/components/experience";
 import Projects from "@/components/projects";
 import Publications from "@/components/publications";
 import Skills from "@/components/skills";
+import Certifications from "@/components/certifications";
 import MailIcon from "@mui/icons-material/Mail";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
@@ -32,6 +33,7 @@ import profilePic from "@/public/matt_peniket_v2.jpeg";
 
 const sections = [
   "education",
+  "certifications",
   "skills",
   "projects",
   "experience",
@@ -310,15 +312,19 @@ const ProfilePage: React.FC = () => {
               isMobile={isMobile}
               sectionRef={sectionRefs.current[0]}
             />
-            <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
-            <Projects isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
+            <Certifications
+              isMobile={isMobile}
+              sectionRef={sectionRefs.current[1]}
+            />
+            <Skills isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
+            <Projects isMobile={isMobile} sectionRef={sectionRefs.current[3]} />
             <Experience
               isMobile={isMobile}
-              sectionRef={sectionRefs.current[3]}
+              sectionRef={sectionRefs.current[4]}
             />
             <Publications
               isMobile={isMobile}
-              sectionRef={sectionRefs.current[4]}
+              sectionRef={sectionRefs.current[5]}
             />
           </Container>
           <Drawer
@@ -450,18 +456,22 @@ const ProfilePage: React.FC = () => {
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[0]}
               />
-              <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
-              <Projects
+              <Certifications
                 isMobile={isMobile}
-                sectionRef={sectionRefs.current[2]}
+                sectionRef={sectionRefs.current[1]}
               />
-              <Experience
+              <Skills isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
+              <Projects
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[3]}
               />
-              <Publications
+              <Experience
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[4]}
+              />
+              <Publications
+                isMobile={isMobile}
+                sectionRef={sectionRefs.current[5]}
               />
             </Container>
           </Box>

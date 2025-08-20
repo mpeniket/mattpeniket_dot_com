@@ -19,6 +19,7 @@ const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
     { name: 'JavaScript',  url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript', category: 'language' },
     { name: 'TypeScript',  url: 'https://www.typescriptlang.org',            category: 'language' },
     { name: 'SQL',         url: 'https://en.wikipedia.org/wiki/SQL',          category: 'language' },
+    { name: 'C',           url: 'https://en.wikipedia.org/wiki/C_(programming_language)', category: 'language' },
     { name: 'HTML',        url: 'https://developer.mozilla.org/en-US/docs/Web/HTML',     category: 'language' },
     { name: 'CSS',         url: 'https://developer.mozilla.org/en-US/docs/Web/CSS',      category: 'language' },
     { name: 'React',       url: 'https://reactjs.org',                         category: 'framework' },
@@ -30,6 +31,12 @@ const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
     { name: 'Keras',       url: 'https://keras.io',                           category: 'framework' },
     { name: 'Docker',      url: 'https://www.docker.com',                     category: 'tool' },
     { name: 'AWS',         url: 'https://aws.amazon.com',                     category: 'tool' },
+    { name: 'Terraform',   url: 'https://www.terraform.io',                   category: 'tool' },
+    { name: 'Kubernetes',  url: 'https://kubernetes.io',                      category: 'tool' },
+    { name: 'Lambda',      url: 'https://aws.amazon.com/lambda/',             category: 'tool' },
+    { name: 'Bedrock',     url: 'https://aws.amazon.com/bedrock/',            category: 'tool' },
+    { name: 'Linux',       url: 'https://www.linux.org',                      category: 'tool' },
+    { name: 'Grafana',     url: 'https://grafana.com',                        category: 'tool' },
   ];
 
   const containerVariants = {

@@ -24,10 +24,33 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
           Full Stack Engineer, Reply
         </Typography>
         <Typography color="text.secondary">
-          January 2025 – Present
+          January 2025 – Present (8 months)
         </Typography>
-        <Typography variant="body2" mt={2}>
-          AWS-focussed Full Stack Engineer within &apos;Storm&apos; Reply.  Python, Docker, AWS, GitHub Actions.
+        <Typography color="text.secondary" variant="body2" mb={1}>
+          Greater London, England, United Kingdom
+        </Typography>
+        <Typography variant="body2" mt={2} mb={2}>
+          AWS-focussed Full Stack Engineer within &apos;Storm&apos; Reply. Selection of project highlights:
+        </Typography>
+        <Box component="ul" sx={{ pl: 2, mt: 1 }}>
+          <Typography component="li" variant="body2" mb={1}>
+            Microkubernetes edge-deployment with AWS Kinesis Video Streams and analytics by Anthropic Claude on Bedrock - real-time streaming to Grafana dashboard
+          </Typography>
+          <Typography component="li" variant="body2" mb={1}>
+            GenAI RAG architecture LLM setup with Elastic Container Service architecture, defined in Terraform - to deploy Claude on AWS Bedrock
+          </Typography>
+          <Typography component="li" variant="body2" mb={1}>
+            Python Lambda functions to mediate industrial equipment control
+          </Typography>
+          <Typography component="li" variant="body2" mb={1}>
+            AWS cloud architecture refactoring / modernisation
+          </Typography>
+          <Typography component="li" variant="body2">
+            Meta RayBan websocket-based video streaming and YOLO AI model-based classification - React dashboard visualisation
+          </Typography>
+        </Box>
+        <Typography variant="caption" color="text.secondary" mt={2} display="block">
+          Technologies: Docker, Amazon Web Services (AWS), Python, TypeScript, React, Terraform, Kubernetes, Lambda Functions, Grafana
         </Typography>
       </Paper>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
