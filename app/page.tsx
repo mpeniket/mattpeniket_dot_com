@@ -28,6 +28,7 @@ import Skills from "@/components/skills";
 import MailIcon from "@mui/icons-material/Mail";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import profilePic from "@/public/matt_peniket_v2.jpg"; 
 
 const sections = [
   "education",
@@ -214,11 +215,12 @@ const ProfilePage: React.FC = () => {
           }}
         >
           <Image
-            src="/matt_peniket.jpeg"
+            src={profilePic}
             alt="Matthew Peniket"
-            layout="fill"
-            objectFit="cover"
+            fill
+            priority
             sizes="300px"
+            style={{ objectFit: "cover" }}
           />
         </Box>
         <Box>
@@ -358,11 +360,12 @@ const ProfilePage: React.FC = () => {
               overflow="hidden"
             >
               <Image
-                src="/matt_peniket.jpeg"
+                src={profilePic}
                 alt="Matthew Peniket"
-                layout="fill"
-                objectFit="contain"
+                fill
+                priority
                 sizes="35vw"
+                style={{ objectFit: "contain" }}
               />
             </Box>
           </Box>
