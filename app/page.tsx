@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
@@ -29,14 +30,15 @@ import Certifications from "@/components/certifications";
 import MailIcon from "@mui/icons-material/Mail";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import profilePic from "@/public/matt_peniket_v2.jpeg"; 
+// @ts-ignore
+import profilePic from "@/public/matt_peniket_v2.jpeg";
 
 const sections = [
   "education",
-  "certifications",
   "skills",
   "projects",
   "experience",
+  "certifications",
   "publications",
 ] as const;
 
@@ -236,6 +238,7 @@ const ProfilePage: React.FC = () => {
       </Box>
     </Box>
   );
+
   const renderMobileNavigation = () => (
     <AppBar
       position="sticky"
@@ -274,6 +277,7 @@ const ProfilePage: React.FC = () => {
       />
     </AppBar>
   );
+
   return (
     <Box
       display="flex"
@@ -282,6 +286,7 @@ const ProfilePage: React.FC = () => {
     >
       {isMobile ? (
         <>
+          {/* Mobile View */}
           {renderMobileNavigation()}
           {renderMobileHeader()}
           <Container>
@@ -312,13 +317,13 @@ const ProfilePage: React.FC = () => {
               isMobile={isMobile}
               sectionRef={sectionRefs.current[0]}
             />
-            <Certifications
-              isMobile={isMobile}
-              sectionRef={sectionRefs.current[1]}
-            />
-            <Skills isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
-            <Projects isMobile={isMobile} sectionRef={sectionRefs.current[3]} />
+            <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
+            <Projects isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
             <Experience
+              isMobile={isMobile}
+              sectionRef={sectionRefs.current[3]}
+            />
+            <Certifications
               isMobile={isMobile}
               sectionRef={sectionRefs.current[4]}
             />
@@ -337,6 +342,7 @@ const ProfilePage: React.FC = () => {
         </>
       ) : (
         <>
+          {/* Desktop View */}
           <Box
             width="50%"
             bgcolor="primary.main"
@@ -456,16 +462,16 @@ const ProfilePage: React.FC = () => {
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[0]}
               />
-              <Certifications
-                isMobile={isMobile}
-                sectionRef={sectionRefs.current[1]}
-              />
-              <Skills isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
+              <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
               <Projects
+                isMobile={isMobile}
+                sectionRef={sectionRefs.current[2]}
+              />
+              <Experience
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[3]}
               />
-              <Experience
+              <Certifications
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[4]}
               />
