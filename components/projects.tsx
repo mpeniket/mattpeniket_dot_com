@@ -119,7 +119,9 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                   February-April 2024
                 </Typography>
                 <br />
-                EHR system for psychaitric care designed for the Software Engineering module within my CS MSc. Software system designed with UML and prototype developed in Figma.
+                EHR system for psychiatric care designed for the Software
+                Engineering module within my CS MSc. Software system designed
+                with UML and prototype developed in Figma.
                 <br />
                 Grade: Distinction
                 <br />
@@ -134,7 +136,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
             }
           />
         </ListItem>
-        
+
         <ListItem>
           <ListItemText
             primary="Aurora"
@@ -250,7 +252,13 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                 <br />
                 Grade: Merit
                 <br />
-                <Link href="https://mediacentral.ucl.ac.uk/Play/105823" target="_blank" rel="noopener noreferrer">Video Demo</Link>
+                <Link
+                  href="https://mediacentral.ucl.ac.uk/Play/105823"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Video Demo
+                </Link>
               </>
             }
           />

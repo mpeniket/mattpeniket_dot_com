@@ -40,8 +40,8 @@ const Publications: React.FC<PublicationsProps> = ({
             primary="'A Beginner's Guide to Text Moderation and Prompt Shields for Large Language Model (LLM) Chatbots'."
             secondary={
               <>
-                Peniket, M.J. (2024). 
-                <br/>
+                Peniket, M.J. (2024).
+                <br />
                 Microsoft Educator Developer Blog.
               </>
             }
@@ -53,7 +53,7 @@ const Publications: React.FC<PublicationsProps> = ({
             secondary={
               <>
                 Peniket, M.J. (2024).
-                <br/>
+                <br />
                 Microsoft Educator Developer Blog.
               </>
             }
@@ -65,7 +65,7 @@ const Publications: React.FC<PublicationsProps> = ({
             secondary={
               <>
                 Raihani, N.J., Kamboj, S.K., Peniket, M.J., et al. (2023).
-                <br/>
+                <br />
                 Psychopharmacology.
               </>
             }
@@ -76,8 +76,8 @@ const Publications: React.FC<PublicationsProps> = ({
             primary="'A Bioelectronic Route to Compassion: Rationale and Study Protocol for Combining Transcutaneous Vagus Nerve Stimulation (tVNS) with Compassionate Mental Imagery'."
             secondary={
               <>
-                Kamboj, S., Peniket, M.J., Simeonov, L. (2023). 
-                <br/>
+                Kamboj, S., Peniket, M.J., Simeonov, L. (2023).
+                <br />
                 PLOS ONE.
               </>
             }
@@ -88,10 +88,9 @@ const Publications: React.FC<PublicationsProps> = ({
             primary="'No-Think, No Drink? Assessing the ability of reconsolidation interference by intentional forgetting to suppress alcohol memories in hazardous drinkers'."
             secondary={
               <>
-                Simeonov, L., Peniket, M.J., Das, R. (2022). 
-                <br/>
-                Behaviour Research
-                and Therapy.
+                Simeonov, L., Peniket, M.J., Das, R. (2022).
+                <br />
+                Behaviour Research and Therapy.
               </>
             }
           />

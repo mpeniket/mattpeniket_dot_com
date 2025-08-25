@@ -7,7 +7,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
   title: 'Matt Peniket',
-  description: 'Personal website',
+  description: 'Personal Website',
 };
 
 export default function RootLayout({
