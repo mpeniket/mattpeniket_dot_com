@@ -47,6 +47,8 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                 Supervised by Lee Stott, Principal Cloud Advocate, Microsoft,
                 and Dr Yun Fu, UCL.
                 <br />
+                Grade: Distinction
+                <br />
                 <Link
                   href="https://youtu.be/t5eiNkla0EM"
                   target="_blank"
@@ -68,7 +70,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
                   variant="body2"
                   color="text.primary"
                 >
-                  July 2024
+                  July 2024 – present
                 </Typography>
                 <br />
                 Built with React, Next.js, TypeScript.

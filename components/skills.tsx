@@ -43,8 +43,23 @@ const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
     },
     { name: "React", url: "https://reactjs.org", category: "framework" },
     { name: "Next.js", url: "https://nextjs.org", category: "framework" },
+    {
+      name: "Strands Agents",
+      url: "https://strandsagents.com",
+      category: "framework",
+    },
     { name: "Docker", url: "https://www.docker.com", category: "tool" },
     { name: "AWS", url: "https://aws.amazon.com", category: "tool" },
+    {
+      name: "AWS Bedrock",
+      url: "https://aws.amazon.com/bedrock/",
+      category: "tool",
+    },
+    {
+      name: "AWS SageMaker",
+      url: "https://aws.amazon.com/sagemaker/",
+      category: "tool",
+    },
     { name: "Terraform", url: "https://www.terraform.io", category: "tool" },
     {
       name: "Lambda Functions",

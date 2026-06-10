@@ -22,9 +22,27 @@ const Certifications: React.FC<CertificationsProps> = ({
 }) => {
   const certifications: Certification[] = [
     {
+      name: "AWS Certified Security – Specialty",
+      issuer: "Amazon Web Services (AWS)",
+      date: "2026",
+      skills: ["Cloud Security", "Amazon Web Services (AWS)"],
+    },
+    {
+      name: "AWS Certified Solutions Architect – Associate",
+      issuer: "Amazon Web Services (AWS)",
+      date: "2026",
+      skills: ["Cloud Architecture", "Amazon Web Services (AWS)"],
+    },
+    {
+      name: "AWS Certified Developer – Associate",
+      issuer: "Amazon Web Services (AWS)",
+      date: "2025",
+      skills: ["Cloud Development", "Amazon Web Services (AWS)"],
+    },
+    {
       name: "AWS Certified AI Practitioner",
       issuer: "Amazon Web Services (AWS)",
-      date: "May 2025",
+      date: "2025",
       skills: [
         "Artificial Intelligence (AI)",
         "Large Language Models (LLM)",
@@ -34,7 +52,7 @@ const Certifications: React.FC<CertificationsProps> = ({
     {
       name: "AWS Certified Cloud Practitioner",
       issuer: "Amazon Web Services (AWS)",
-      date: "May 2025",
+      date: "2025",
       skills: ["Cloud Computing", "Amazon Web Services (AWS)"],
     },
     {
