@@ -25,6 +25,18 @@ const Publications: React.FC<PublicationsProps> = ({
       <List>
         <ListItem>
           <ListItemText
+            primary="'Electroceutical enhancement of self-compassion training using transcutaneous vagus nerve stimulation: results from a preregistered fully factorial randomized controlled trial'."
+            secondary={
+              <>
+                Kamboj, S.K., Peniket, M.J., et al. (2025).
+                <br />
+                Psychological Medicine.
+              </>
+            }
+          />
+        </ListItem>
+        <ListItem>
+          <ListItemText
             primary="'Building Safer AI Applications: A Practical Approach'."
             secondary={
               <>
