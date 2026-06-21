@@ -23,6 +23,9 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
         <Typography variant="subtitle1">
           Senior Machine Learning Engineer, BAE Systems Digital Intelligence
         </Typography>
+        <Typography color="text.secondary">
+          April 2026 – present
+        </Typography>
       </Paper>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
         <Typography variant="subtitle1">Software Engineer, Reply</Typography>
