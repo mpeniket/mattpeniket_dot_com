@@ -36,10 +36,10 @@ import profilePic from "@/public/matt_peniket_v2.jpeg";
 const sections = [
   "education",
   "skills",
-  "projects",
   "experience",
   "certifications",
   "publications",
+  "projects",
 ] as const;
 
 const contactItems = [
@@ -318,19 +318,19 @@ const ProfilePage: React.FC = () => {
               sectionRef={sectionRefs.current[0]}
             />
             <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
-            <Projects isMobile={isMobile} sectionRef={sectionRefs.current[2]} />
             <Experience
               isMobile={isMobile}
-              sectionRef={sectionRefs.current[3]}
+              sectionRef={sectionRefs.current[2]}
             />
             <Certifications
               isMobile={isMobile}
-              sectionRef={sectionRefs.current[4]}
+              sectionRef={sectionRefs.current[3]}
             />
             <Publications
               isMobile={isMobile}
-              sectionRef={sectionRefs.current[5]}
+              sectionRef={sectionRefs.current[4]}
             />
+            <Projects isMobile={isMobile} sectionRef={sectionRefs.current[5]} />
           </Container>
           <Drawer
             anchor="left"
@@ -463,19 +463,19 @@ const ProfilePage: React.FC = () => {
                 sectionRef={sectionRefs.current[0]}
               />
               <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
-              <Projects
+              <Experience
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[2]}
               />
-              <Experience
+              <Certifications
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[3]}
               />
-              <Certifications
+              <Publications
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[4]}
               />
-              <Publications
+              <Projects
                 isMobile={isMobile}
                 sectionRef={sectionRefs.current[5]}
               />
