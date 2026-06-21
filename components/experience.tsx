@@ -26,6 +26,9 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
         <Typography color="text.secondary">
           April 2026 – present
         </Typography>
+        <Typography color="text.secondary" variant="body2" mb={1}>
+          Greater London, England, United Kingdom
+        </Typography>
       </Paper>
       <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
         <Typography variant="subtitle1">Software Engineer, Reply</Typography>
