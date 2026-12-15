@@ -1,27 +1,10 @@
 import React from "react";
+import Section from "@/components/section";
 import { Box, Typography, List, ListItem, ListItemText } from "@mui/material";
 
-interface PublicationsProps {
-  isMobile: boolean;
-  sectionRef: React.RefObject<HTMLDivElement>;
-}
-
-const Publications: React.FC<PublicationsProps> = ({
-  isMobile,
-  sectionRef,
-}) => {
+const Publications: React.FC = () => {
   return (
-    <Box
-      ref={sectionRef}
-      minHeight={isMobile ? "auto" : "100vh"}
-      display="flex"
-      flexDirection="column"
-      justifyContent="center"
-      py={isMobile ? 4 : 0}
-    >
-      <Typography variant="h6" mb={3}>
-        Publications
-      </Typography>
+    <Section id="publications" title="Publications">
       <List>
         <ListItem>
           <ListItemText
@@ -108,7 +91,7 @@ const Publications: React.FC<PublicationsProps> = ({
           />
         </ListItem>
       </List>
-    </Box>
+    </Section>
   );
 };
 

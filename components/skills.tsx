@@ -1,11 +1,7 @@
 import React from "react";
+import Section from "@/components/section";
 import { Box, Typography, Chip } from "@mui/material";
 import { motion } from "framer-motion";
-
-interface SkillsProps {
-  isMobile: boolean;
-  sectionRef: React.RefObject<HTMLDivElement>;
-}
 
 interface SkillTag {
   name: string;
@@ -13,7 +9,7 @@ interface SkillTag {
   category: "language" | "framework" | "tool" | "other";
 }
 
-const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
+const Skills: React.FC = () => {
   const skills: SkillTag[] = [
     { name: "Python", url: "https://www.python.org", category: "language" },
     {
@@ -107,23 +103,13 @@ const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
   };
 
   return (
-    <Box
-      ref={sectionRef}
-      minHeight={isMobile ? "auto" : "100vh"}
-      display="flex"
-      flexDirection="column"
-      justifyContent="center"
-      py={isMobile ? 4 : 0}
-    >
+    <Section id="skills" title="Skills">
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
         variants={containerVariants}
       >
-        <Typography variant="h6" mb={3}>
-          Skills
-        </Typography>
 
         {(Object.keys(categories) as Array<keyof typeof categories>).map(
           (category) => {
@@ -133,7 +119,7 @@ const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
             if (categorySkills.length === 0) return null;
 
             return (
-              <Box key={category} mb={4} p={2}>
+              <Box key={category} mb={4}>
                 <Typography variant="subtitle1" mb={2}>
                   {categories[category]}
                 </Typography>
@@ -170,7 +156,7 @@ const Skills: React.FC<SkillsProps> = ({ isMobile, sectionRef }) => {
           }
         )}
       </motion.div>
-    </Box>
+    </Section>
   );
 };
 

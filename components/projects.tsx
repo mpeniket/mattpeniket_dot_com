@@ -1,4 +1,5 @@
 import React from "react";
+import Section from "@/components/section";
 import {
   Box,
   Typography,
@@ -8,25 +9,9 @@ import {
   Link,
 } from "@mui/material";
 
-interface ProjectsProps {
-  isMobile: boolean;
-  sectionRef: React.RefObject<HTMLDivElement>;
-}
-
-const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
+const Projects: React.FC = () => {
   return (
-    <Box
-      ref={sectionRef}
-      minHeight={isMobile ? "auto" : "100vh"}
-      display="flex"
-      flexDirection="column"
-      justifyContent="center"
-      py={isMobile ? 4 : 0}
-      mt={5}
-    >
-      <Typography variant="h6" mb={3}>
-        Projects
-      </Typography>
+    <Section id="projects" title="Projects">
       <List>
         <ListItem>
           <ListItemText
@@ -266,7 +251,7 @@ const Projects: React.FC<ProjectsProps> = ({ isMobile, sectionRef }) => {
           />
         </ListItem>
       </List>
-    </Box>
+    </Section>
   );
 };
 
