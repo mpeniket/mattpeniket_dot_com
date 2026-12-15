@@ -1,43 +1,29 @@
 import React from "react";
+import Section from "@/components/section";
 import { Box, Typography, Paper } from "@mui/material";
 
-interface EducationProps {
-  isMobile: boolean;
-  sectionRef: React.RefObject<HTMLDivElement>;
-}
-
-const Education: React.FC<EducationProps> = ({ isMobile, sectionRef }) => {
+const Education: React.FC = () => {
   return (
-    <Box
-      ref={sectionRef}
-      minHeight={isMobile ? "auto" : "100vh"}
-      display="flex"
-      flexDirection="column"
-      justifyContent="center"
-      py={isMobile ? 4 : 0}
-    >
-      <Typography variant="h6" mb={3}>
-        Education
-      </Typography>
-      <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
+    <Section id="education" title="Education">
+      <Paper elevation={0} sx={{ py: 0.5, pl: 2.5, mb: 4 }}>
         <Typography variant="subtitle1">MSc Computer Science</Typography>
         <Typography color="text.secondary">
           University College London, 2024 (Distinction)
         </Typography>
       </Paper>
-      <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
+      <Paper elevation={0} sx={{ py: 0.5, pl: 2.5, mb: 4 }}>
         <Typography variant="subtitle1">MSc Cognitive Neuroscience</Typography>
         <Typography color="text.secondary">
           University College London, 2020 (Distinction)
         </Typography>
       </Paper>
-      <Paper elevation={0} sx={{ p: 2 }}>
+      <Paper elevation={0} sx={{ py: 0.5, pl: 2.5 }}>
         <Typography variant="subtitle1">BSc Neuroscience</Typography>
         <Typography color="text.secondary">
           King&apos;s College London, 2019 (1st Class Honours)
         </Typography>
       </Paper>
-    </Box>
+    </Section>
   );
 };
 

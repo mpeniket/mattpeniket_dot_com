@@ -1,35 +1,29 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   Box,
   Typography,
   Button,
   Container,
-  AppBar,
-  Toolbar,
   useMediaQuery,
   Theme,
   Drawer,
   IconButton,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
   Link,
-  LinearProgress,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import MailIcon from "@mui/icons-material/Mail";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import Education from "@/components/education";
 import Experience from "@/components/experience";
 import Projects from "@/components/projects";
 import Publications from "@/components/publications";
 import Skills from "@/components/skills";
 import Certifications from "@/components/certifications";
-import MailIcon from "@mui/icons-material/Mail";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
 // @ts-ignore
 import profilePic from "@/public/matt_peniket_v2.jpeg";
 
@@ -44,445 +38,374 @@ const sections = [
 
 const contactItems = [
   {
-    icon: <MailIcon />,
-    text: "mattpeniket at gmail dot com",
+    icon: <MailIcon fontSize="small" />,
+    text: "mattpeniket@gmail.com",
+    href: "mailto:mattpeniket@gmail.com",
   },
   {
-    icon: <GitHubIcon />,
+    icon: <GitHubIcon fontSize="small" />,
     text: "mpeniket",
     href: "https://github.com/mpeniket",
   },
   {
-    icon: <LinkedInIcon />,
-    text: "matt-peniket-6a051318a",
+    icon: <LinkedInIcon fontSize="small" />,
+    text: "LinkedIn",
     href: "https://www.linkedin.com/in/matt-peniket-6a051318a/",
   },
 ];
 
-type Section = (typeof sections)[number];
+const ROLE = "Software / Platform Engineer (AI)";
+const STACK = "Terraform, Python, TypeScript, Agents, AWS";
 
-interface ButtonColors {
-  color: string;
-  backgroundColor?: string;
-}
+const ContactList: React.FC = () => (
+  <Box
+    component="ul"
+    sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gap: 1.25 }}
+  >
+    {contactItems.map((item) => {
+      const content = (
+        <>
+          <Box component="span" sx={{ display: "inline-flex", opacity: 0.8 }}>
+            {item.icon}
+          </Box>
+          <span>{item.text}</span>
+        </>
+      );
+      const sx = {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 1.5,
+        color: "#fff",
+        fontSize: "1rem",
+      };
+      return (
+        <li key={item.text}>
+          {item.href ? (
+            <Link
+              href={item.href}
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              underline="hover"
+              sx={sx}
+            >
+              {content}
+            </Link>
+          ) : (
+            <Box component="span" sx={sx}>
+              {content}
+            </Box>
+          )}
+        </li>
+      );
+    })}
+  </Box>
+);
 
 const ProfilePage: React.FC = () => {
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
-  const [activeSection, setActiveSection] = useState<Section>("education");
-  const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
-  const [hoveredItem, setHoveredItem] = useState<number | null>(null);
-
-  const [sectionRefs] = useState(() =>
-    sections.map(() => React.createRef<HTMLDivElement>())
-  );
-  const navbarRef = useRef<HTMLDivElement>(null);
-  const [buttonRefs] = useState(() =>
-    sections.map(() => React.createRef<HTMLButtonElement>())
-  );
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState<string>(sections[0]);
 
   const isMobile = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("md")
   );
 
+  // Active section = the last one whose top is above a third of the way down
+  // the screen, or the last section once the page is scrolled to the bottom.
   useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = window.scrollY / totalHeight;
-      setScrollProgress(progress);
-
-      const currentScrollPosition = window.scrollY + 200;
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sectionRefs[i].current;
-        if (section && section.offsetTop <= currentScrollPosition) {
-          setActiveSection(sections[i]);
-          break;
-        }
-      }
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? window.scrollY / max : 0);
+      const atBottom = window.scrollY >= max - 2;
+      setActiveSection(
+        atBottom
+          ? sections[sections.length - 1]
+          : sections.findLast(
+              (id) =>
+                document.getElementById(id)!.getBoundingClientRect().top <=
+                window.innerHeight / 3
+            ) ?? sections[0]
+      );
     };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [sectionRefs]);
-
-  const scrollToSection = (index: number) => {
-    const element = sectionRefs[index].current;
-    if (element) {
-      let yOffset = -75;
-
-      if (sections[index] === "projects") {
-        yOffset = -200;
-      }
-
-      const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
-    if (isMobile) {
-      setDrawerOpen(false);
-    }
+  const focusSx = {
+    "& > section": {
+      opacity: 0,
+      pointerEvents: "none",
+      transition: "opacity 0.5s ease",
+    },
+    [`& > #${activeSection}`]: { opacity: 1, pointerEvents: "auto" },
   };
 
-  const getButtonColor = (index: number): ButtonColors => {
-    if (activeSection !== sections[index]) {
-      return {
-        color: "primary.main",
-      };
-    } else {
-      return {
-        color: "primary.main",
-        backgroundColor: "white",
-      };
-    }
-  };
-
-  const renderNavigation = () => (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: isMobile ? "column" : "row",
-        width: "100%",
-      }}
-    >
-      {sections.map((section, index) => (
-        <Button
-          key={section}
-          ref={buttonRefs[index]}
-          sx={{
-            textTransform: "lowercase",
-            zIndex: 1,
-            flex: isMobile ? "none" : 1,
-            color: isMobile ? "primary.main" : getButtonColor(index),
-            "&:hover": {
-              color: "white",
-              backgroundColor: "primary.main",
-            },
-            transition: "color 0.3s, background-color 0.3s",
-            borderRadius: 0,
-          }}
-          onClick={() => scrollToSection(index)}
-        >
-          {section}
-        </Button>
-      ))}
-    </Box>
+  const renderSections = () => (
+    <>
+      <Education />
+      <Skills />
+      <Experience />
+      <Certifications />
+      <Publications />
+      <Projects />
+    </>
   );
 
-  const handleMouseEnter = (index: number) => {
-    setHoveredItem(index);
-  };
+  const scrolled = scrollProgress > 0.04;
 
-  const handleMouseLeave = () => {
-    setHoveredItem(null);
-  };
-
-  const getItemStyle = (index: number) => ({
-    color: hoveredItem === index ? "primary.main" : "inherit",
-    transform: hoveredItem === index ? "translateY(-2px)" : "none",
-    transition: "color 0.3s, transform 0.3s",
-    "&:hover": {
-      backgroundColor: "transparent",
-    },
-  });
-
-  const renderMobileHeader = () => (
-    <Box
-      sx={{
-        position: "relative",
-        height: "auto",
-        padding: 3,
-        overflow: "hidden",
-        display: "flex",
-        flexDirection: "column",
-        bgcolor: "white",
-        color: "primary.main",
-        borderBottom: 0,
-        borderColor: "divider",
-      }}
-    >
-      <Box
-        sx={{
-          width: "100%",
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          mb: 2,
-        }}
-      >
+  if (isMobile) {
+    return (
+      <Box minHeight="100vh">
         <Box
+          component="header"
           sx={{
-            width: 300,
-            height: 200,
-            position: "relative",
-            // borderRadius: '50%',
-            overflow: "hidden",
-            mr: 3,
+            position: "sticky",
+            top: 0,
+            zIndex: 1100,
+            bgcolor: "primary.main",
+            color: "#fff",
+            height: 56,
+            px: 2,
+            display: "flex",
+            alignItems: "center",
           }}
         >
-          <Image
-            src={profilePic}
-            alt="Matthew Peniket"
-            fill
-            priority
-            sizes="300px"
-            style={{ objectFit: "cover" }}
-          />
-        </Box>
-        <Box>
-          <Typography variant="h4" color="white" fontWeight={"light"}>
+          <Typography
+            sx={{
+              fontWeight: 600,
+              opacity: scrolled ? 1 : 0,
+              transition: "opacity 0.2s",
+            }}
+          >
             Matt Peniket
           </Typography>
-          {/* <Typography variant="subtitle1" color="rgba(255, 255, 255, 0.7)">
-            Subtitle
-          </Typography> */}
+          <Typography
+            component="span"
+            sx={{ fontSize: "0.875rem", opacity: 0.8, ml: "auto", mr: 1 }}
+          >
+            {scrolled ? activeSection : ""}
+          </Typography>
+          <IconButton
+            aria-label="Open section menu"
+            onClick={() => setDrawerOpen(true)}
+            sx={{ color: "#fff", ml: scrolled ? 0 : "auto" }}
+          >
+            <MenuIcon />
+          </IconButton>
         </Box>
-      </Box>
-    </Box>
-  );
 
-  const renderMobileNavigation = () => (
-    <AppBar
-      position="sticky"
-      elevation={0}
-      sx={{
-        bgcolor: "primary.main",
-        borderTop: "none",
-      }}
-    >
-      <Toolbar sx={{ justifyContent: "space-between", minHeight: "48px" }}>
-        <IconButton
-          edge="start"
-          aria-label="menu"
-          onClick={() => setDrawerOpen(true)}
-          sx={{
-            color: "white",
-            borderRadius: 0,
+        <Box
+          sx={{ bgcolor: "primary.main", color: "#fff", px: 3, pt: 2, pb: 4 }}
+        >
+          <Typography
+            component="h1"
+            sx={{
+              fontSize: "clamp(1.875rem, 8vw, 2.375rem)",
+              fontWeight: 700,
+              lineHeight: 0.92,
+              letterSpacing: "-0.04em",
+              mb: 2,
+            }}
+          >
+            Matt
+            <br />
+            Peniket
+          </Typography>
+          <Typography sx={{ fontSize: "1.05rem", fontWeight: 500 }}>
+            {ROLE}
+          </Typography>
+          <Typography sx={{ opacity: 0.75, mb: 3 }}>{STACK}</Typography>
+          <Box
+            sx={{
+              position: "relative",
+              width: "100%",
+              aspectRatio: "4 / 3",
+              mb: 3,
+            }}
+          >
+            <Image
+              src={profilePic}
+              alt="Matt Peniket standing among pine trees"
+              fill
+              priority
+              sizes="100vw"
+              style={{ objectFit: "cover", objectPosition: "50% 60%" }}
+            />
+          </Box>
+          <ContactList />
+        </Box>
+
+        <Container sx={{ px: 3, ...focusSx }}>{renderSections()}</Container>
+
+        <Drawer
+          anchor="right"
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          PaperProps={{
+            sx: { width: "78vw", bgcolor: "primary.main", color: "#fff" },
           }}
         >
-          <MenuIcon />
-        </IconButton>
-      </Toolbar>
-      <LinearProgress
-        variant="determinate"
-        value={scrollProgress * 100}
-        sx={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: 3,
-          "& .MuiLinearProgress-bar": {
-            backgroundColor: "primary.main",
-          },
-        }}
-      />
-    </AppBar>
-  );
+          <Box sx={{ display: "flex", justifyContent: "flex-end", p: 1 }}>
+            <IconButton
+              aria-label="Close section menu"
+              onClick={() => setDrawerOpen(false)}
+              sx={{ color: "#fff" }}
+            >
+              <CloseIcon />
+            </IconButton>
+          </Box>
+          <Box component="nav" sx={{ display: "grid", px: 3 }}>
+            {sections.map((section) => {
+              const active = activeSection === section;
+              return (
+                <Button
+                  key={section}
+                  href={`#${section}`}
+                  onClick={() => setDrawerOpen(false)}
+                  aria-current={active ? "true" : undefined}
+                  sx={{
+                    justifyContent: "flex-start",
+                    color: "#fff",
+                    textTransform: "lowercase",
+                    fontSize: "1.75rem",
+                    fontWeight: active ? 700 : 400,
+                    opacity: active ? 1 : 0.7,
+                    px: 0,
+                    py: 1,
+                  }}
+                >
+                  {section}
+                </Button>
+              );
+            })}
+          </Box>
+        </Drawer>
+      </Box>
+    );
+  }
 
   return (
-    <Box
-      display="flex"
-      flexDirection={isMobile ? "column" : "row"}
-      minHeight="100vh"
-    >
-      {isMobile ? (
-        <>
-          {/* Mobile View */}
-          {renderMobileNavigation()}
-          {renderMobileHeader()}
-          <Container>
-            <Box py={4}>
-              <List>
-                {contactItems.map((item, index) => (
-                  <ListItem
-                    key={index}
-                    component={Link}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => handleMouseEnter(index)}
-                    onMouseLeave={handleMouseLeave}
-                    sx={getItemStyle(index)}
-                  >
-                    <ListItemIcon sx={{ color: "inherit", minWidth: "40px" }}>
-                      {React.cloneElement(item.icon, {
-                        color: hoveredItem === index ? "primary" : "inherit",
-                      })}
-                    </ListItemIcon>
-                    <ListItemText primary={item.text} />
-                  </ListItem>
-                ))}
-              </List>
-            </Box>
-            <Education
-              isMobile={isMobile}
-              sectionRef={sectionRefs[0]}
-            />
-            <Skills isMobile={isMobile} sectionRef={sectionRefs[1]} />
-            <Experience
-              isMobile={isMobile}
-              sectionRef={sectionRefs[2]}
-            />
-            <Certifications
-              isMobile={isMobile}
-              sectionRef={sectionRefs[3]}
-            />
-            <Publications
-              isMobile={isMobile}
-              sectionRef={sectionRefs[4]}
-            />
-            <Projects isMobile={isMobile} sectionRef={sectionRefs[5]} />
-          </Container>
-          <Drawer
-            anchor="left"
-            open={drawerOpen}
-            onClose={() => setDrawerOpen(false)}
+    <Box display="flex" minHeight="100vh">
+      <Box
+        component="aside"
+        sx={{
+          position: "fixed",
+          top: 0,
+          bottom: 0,
+          left: 0,
+          width: "45%",
+          bgcolor: "primary.main",
+          color: "#fff",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          p: { md: 5, lg: 7 },
+          overflow: "hidden",
+        }}
+      >
+        <Box>
+          <Typography
+            component="h1"
+            sx={{
+              fontSize: "clamp(2rem, 3vw, 2.875rem)",
+              fontWeight: 700,
+              lineHeight: 0.95,
+              letterSpacing: "-0.045em",
+              mb: 3,
+            }}
           >
-            {renderNavigation()}
-          </Drawer>
-        </>
-      ) : (
-        <>
-          {/* Desktop View */}
+            Matt
+            <br />
+            Peniket
+          </Typography>
+          <Typography sx={{ fontSize: "1.25rem", fontWeight: 500 }}>
+            {ROLE}
+          </Typography>
+          <Typography sx={{ fontSize: "1.05rem", opacity: 0.75 }}>
+            {STACK}
+          </Typography>
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "flex-end",
+            gap: 4,
+            justifyContent: "space-between",
+          }}
+        >
+          <ContactList />
           <Box
-            width="50%"
-            bgcolor="primary.main"
-            display="flex"
-            flexDirection="column"
-            justifyContent="center"
-            alignItems="center"
-            p={4}
-            position="fixed"
-            height="100vh"
+            sx={{
+              position: "relative",
+              width: "42%",
+              maxWidth: 320,
+              aspectRatio: "3 / 4",
+              flexShrink: 0,
+            }}
           >
-            <Box
-              sx={{
-                position: "absolute",
-                top: (theme) => theme.spacing(3),
-                left: (theme) => theme.spacing(4),
-              }}
-            >
-              <Typography variant="h5" color="white">
-                Matt Peniket
-              </Typography>
-            </Box>
-            <Box
-              position="relative"
-              width="60%"
-              paddingTop="70%"
-              overflow="hidden"
-            >
-              <Image
-                src={profilePic}
-                alt="Matthew Peniket"
-                fill
-                priority
-                sizes="35vw"
-                style={{ objectFit: "contain" }}
-              />
-            </Box>
+            <Image
+              src={profilePic}
+              alt="Matt Peniket standing among pine trees"
+              fill
+              priority
+              sizes="20vw"
+              style={{ objectFit: "cover", objectPosition: "48% 50%" }}
+            />
           </Box>
-          <Box width="50%" marginLeft="50%" overflow="auto">
-            <Box
-              position="fixed"
-              top={0}
-              right={0}
-              width="50%"
-              bgcolor="background.paper"
-              zIndex={1000}
-            >
-              <AppBar
-                position="static"
-                color="transparent"
-                elevation={0}
-                ref={navbarRef}
+        </Box>
+      </Box>
+
+      <Box sx={{ width: "55%", ml: "45%" }}>
+        <Box
+          component="nav"
+          sx={{
+            position: "fixed",
+            top: 0,
+            right: 0,
+            width: "55%",
+            zIndex: 1000,
+            height: 64,
+            boxSizing: "border-box",
+            bgcolor: "rgba(255,255,255,0.92)",
+            backdropFilter: "blur(8px)",
+            borderBottom: "1px solid",
+            borderColor: "divider",
+            display: "flex",
+            px: 3,
+          }}
+        >
+          {sections.map((section) => {
+            const active = activeSection === section;
+            return (
+              <Button
+                key={section}
+                href={`#${section}`}
+                aria-current={active ? "true" : undefined}
+                sx={{
+                  flex: 1,
+                  minWidth: 0,
+                  textTransform: "lowercase",
+                  fontSize: "0.95rem",
+                  color: active ? "primary.main" : "text.secondary",
+                  fontWeight: active ? 700 : 500,
+                  // Underline sits directly under the section being read.
+                  boxShadow: active ? "inset 0 -3px 0 currentColor" : "none",
+                  transition: "box-shadow 0.3s, color 0.3s",
+                  "&:hover": { color: "primary.main", bgcolor: "transparent" },
+                }}
               >
-                <Toolbar
-                  sx={{ position: "relative", justifyContent: "space-between" }}
-                >
-                  <Box
-                    sx={{
-                      position: "absolute",
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: `${scrollProgress * 100}%`,
-                      bgcolor: "primary.main",
-                      transition: "width 0.1s",
-                    }}
-                  />
-                  {renderNavigation()}
-                </Toolbar>
-              </AppBar>
-            </Box>
-            <Container sx={{ pt: "200px" }}>
-              <Box
-                minHeight="50vh"
-                display="flex"
-                flexDirection="column"
-                justifyContent="center"
-              >
-                {/* <Typography variant="h5" color="text.secondary" mb={4}>
-                  Subtitle
-                </Typography> */}
-                <List>
-                  {contactItems.map((item, index) => (
-                    <ListItem
-                      key={index}
-                      component={Link}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onMouseEnter={() => handleMouseEnter(index)}
-                      onMouseLeave={handleMouseLeave}
-                      sx={{
-                        ...getItemStyle(index),
-                        display: "flex",
-                        alignItems: "center",
-                        textDecoration: "none",
-                        "&:hover": {
-                          textDecoration: "none",
-                        },
-                      }}
-                    >
-                      <ListItemIcon sx={{ color: "inherit", minWidth: "40px" }}>
-                        {React.cloneElement(item.icon, {
-                          color: hoveredItem === index ? "primary" : "inherit",
-                        })}
-                      </ListItemIcon>
-                      <ListItemText
-                        primary={
-                          <Typography variant="body1">{item.text}</Typography>
-                        }
-                      />
-                    </ListItem>
-                  ))}
-                </List>
-              </Box>
-              <Education
-                isMobile={isMobile}
-                sectionRef={sectionRefs[0]}
-              />
-              <Skills isMobile={isMobile} sectionRef={sectionRefs[1]} />
-              <Experience
-                isMobile={isMobile}
-                sectionRef={sectionRefs[2]}
-              />
-              <Certifications
-                isMobile={isMobile}
-                sectionRef={sectionRefs[3]}
-              />
-              <Publications
-                isMobile={isMobile}
-                sectionRef={sectionRefs[4]}
-              />
-              <Projects
-                isMobile={isMobile}
-                sectionRef={sectionRefs[5]}
-              />
-            </Container>
-          </Box>
-        </>
-      )}
+                {section}
+              </Button>
+            );
+          })}
+        </Box>
+
+        <Container maxWidth="md" sx={{ px: { md: 6, lg: 8 }, pt: 8, ...focusSx }}>
+          {renderSections()}
+        </Container>
+      </Box>
     </Box>
   );
 };

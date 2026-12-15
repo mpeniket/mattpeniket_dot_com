@@ -1,25 +1,11 @@
 import React from "react";
+import Section from "@/components/section";
 import { Box, Typography, Paper } from "@mui/material";
 
-interface ExperienceProps {
-  isMobile: boolean;
-  sectionRef: React.RefObject<HTMLDivElement>;
-}
-
-const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
+const Experience: React.FC = () => {
   return (
-    <Box
-      ref={sectionRef}
-      minHeight={isMobile ? "auto" : "100vh"}
-      display="flex"
-      flexDirection="column"
-      justifyContent="center"
-      py={isMobile ? 4 : 0}
-    >
-      <Typography variant="h6" mb={3}>
-        Experience
-      </Typography>
-      <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
+    <Section id="experience" title="Experience">
+      <Paper elevation={0} sx={{ py: 0.5, pl: 2.5, mb: 4 }}>
         <Typography variant="subtitle1">
           Senior Machine Learning Engineer, BAE Systems Digital Intelligence
         </Typography>
@@ -30,7 +16,7 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
           Greater London, England, United Kingdom
         </Typography>
       </Paper>
-      <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
+      <Paper elevation={0} sx={{ py: 0.5, pl: 2.5, mb: 4 }}>
         <Typography variant="subtitle1">Software Engineer, Reply</Typography>
         <Typography color="text.secondary">
           January 2025 – April 2026
@@ -88,7 +74,7 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
           GitHub Actions, TypeScript, React
         </Typography>
       </Paper>
-      <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
+      <Paper elevation={0} sx={{ py: 0.5, pl: 2.5, mb: 4 }}>
         <Typography variant="subtitle1">
           Web Development, MotionInput Games
         </Typography>
@@ -99,7 +85,7 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
           Building and maintaining MotionInput Games&apos; web presence.
         </Typography>
       </Paper>
-      <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
+      <Paper elevation={0} sx={{ py: 0.5, pl: 2.5, mb: 4 }}>
         <Typography variant="subtitle1">
           Research Assistant, UCL Clinical Psychopharmacology Unit
         </Typography>
@@ -117,7 +103,7 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
           assistants and PhD rotation students.
         </Typography>
       </Paper>
-      <Paper elevation={0} sx={{ p: 2 }}>
+      <Paper elevation={0} sx={{ py: 0.5, pl: 2.5 }}>
         <Typography variant="subtitle1">
           British Association for Psychopharmacology (BAP) Summer Research
           Intern
@@ -125,7 +111,7 @@ const Experience: React.FC<ExperienceProps> = ({ isMobile, sectionRef }) => {
         <Typography>UCL Clinical Psychopharmacology Unit</Typography>
         <Typography color="text.secondary">July 2021 – October 2021</Typography>
       </Paper>
-    </Box>
+    </Section>
   );
 };
 

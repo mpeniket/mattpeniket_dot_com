@@ -1,11 +1,7 @@
 import React from "react";
+import Section from "@/components/section";
 import { Box, Typography, Paper, Chip } from "@mui/material";
 import { motion } from "framer-motion";
-
-interface CertificationsProps {
-  isMobile: boolean;
-  sectionRef: React.RefObject<HTMLDivElement>;
-}
 
 interface Certification {
   name: string;
@@ -16,10 +12,7 @@ interface Certification {
   description?: string;
 }
 
-const Certifications: React.FC<CertificationsProps> = ({
-  isMobile,
-  sectionRef,
-}) => {
+const Certifications: React.FC = () => {
   const certifications: Certification[] = [
     {
       name: "AWS Certified Security – Specialty",
@@ -105,27 +98,17 @@ const Certifications: React.FC<CertificationsProps> = ({
   };
 
   return (
-    <Box
-      ref={sectionRef}
-      minHeight={isMobile ? "auto" : "100vh"}
-      display="flex"
-      flexDirection="column"
-      justifyContent="center"
-      py={isMobile ? 4 : 0}
-    >
+    <Section id="certifications" title="Licenses & Certifications">
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
         variants={containerVariants}
       >
-        <Typography variant="h6" mb={3}>
-          Licenses & Certifications
-        </Typography>
 
         {certifications.map((cert, index) => (
           <motion.div key={index} variants={itemVariants}>
-            <Paper elevation={0} sx={{ p: 2, mb: 2 }}>
+            <Paper elevation={0} sx={{ py: 0.5, pl: 2.5, mb: 4 }}>
               <Typography variant="subtitle1" fontWeight="bold">
                 {cert.name}
               </Typography>
@@ -153,7 +136,7 @@ const Certifications: React.FC<CertificationsProps> = ({
           </motion.div>
         ))}
       </motion.div>
-    </Box>
+    </Section>
   );
 };
 
