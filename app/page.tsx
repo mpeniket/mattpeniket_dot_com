@@ -72,11 +72,11 @@ const ProfilePage: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
 
-  const sectionRefs = useRef<Array<React.RefObject<HTMLDivElement>>>(
+  const [sectionRefs] = useState(() =>
     sections.map(() => React.createRef<HTMLDivElement>())
   );
   const navbarRef = useRef<HTMLDivElement>(null);
-  const buttonRefs = useRef<Array<React.RefObject<HTMLButtonElement>>>(
+  const [buttonRefs] = useState(() =>
     sections.map(() => React.createRef<HTMLButtonElement>())
   );
 
@@ -93,7 +93,7 @@ const ProfilePage: React.FC = () => {
 
       const currentScrollPosition = window.scrollY + 200;
       for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sectionRefs.current[i].current;
+        const section = sectionRefs[i].current;
         if (section && section.offsetTop <= currentScrollPosition) {
           setActiveSection(sections[i]);
           break;
@@ -103,10 +103,10 @@ const ProfilePage: React.FC = () => {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [sectionRefs]);
 
   const scrollToSection = (index: number) => {
-    const element = sectionRefs.current[index].current;
+    const element = sectionRefs[index].current;
     if (element) {
       let yOffset = -75;
 
@@ -146,7 +146,7 @@ const ProfilePage: React.FC = () => {
       {sections.map((section, index) => (
         <Button
           key={section}
-          ref={buttonRefs.current[index]}
+          ref={buttonRefs[index]}
           sx={{
             textTransform: "lowercase",
             zIndex: 1,
@@ -315,22 +315,22 @@ const ProfilePage: React.FC = () => {
             </Box>
             <Education
               isMobile={isMobile}
-              sectionRef={sectionRefs.current[0]}
+              sectionRef={sectionRefs[0]}
             />
-            <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
+            <Skills isMobile={isMobile} sectionRef={sectionRefs[1]} />
             <Experience
               isMobile={isMobile}
-              sectionRef={sectionRefs.current[2]}
+              sectionRef={sectionRefs[2]}
             />
             <Certifications
               isMobile={isMobile}
-              sectionRef={sectionRefs.current[3]}
+              sectionRef={sectionRefs[3]}
             />
             <Publications
               isMobile={isMobile}
-              sectionRef={sectionRefs.current[4]}
+              sectionRef={sectionRefs[4]}
             />
-            <Projects isMobile={isMobile} sectionRef={sectionRefs.current[5]} />
+            <Projects isMobile={isMobile} sectionRef={sectionRefs[5]} />
           </Container>
           <Drawer
             anchor="left"
@@ -460,24 +460,24 @@ const ProfilePage: React.FC = () => {
               </Box>
               <Education
                 isMobile={isMobile}
-                sectionRef={sectionRefs.current[0]}
+                sectionRef={sectionRefs[0]}
               />
-              <Skills isMobile={isMobile} sectionRef={sectionRefs.current[1]} />
+              <Skills isMobile={isMobile} sectionRef={sectionRefs[1]} />
               <Experience
                 isMobile={isMobile}
-                sectionRef={sectionRefs.current[2]}
+                sectionRef={sectionRefs[2]}
               />
               <Certifications
                 isMobile={isMobile}
-                sectionRef={sectionRefs.current[3]}
+                sectionRef={sectionRefs[3]}
               />
               <Publications
                 isMobile={isMobile}
-                sectionRef={sectionRefs.current[4]}
+                sectionRef={sectionRefs[4]}
               />
               <Projects
                 isMobile={isMobile}
-                sectionRef={sectionRefs.current[5]}
+                sectionRef={sectionRefs[5]}
               />
             </Container>
           </Box>
