@@ -8,7 +8,7 @@ coverAlt: "The re:Invent expo floor"
 tags: [aws, agents, inference, databases]
 ---
 
-I spent the first week of December 2026 at AWS re:Invent, walking through winding carpeted corridors and shuttle-bussing between hotel ballrooms and conference centres of the Vegas Strip. Over five days of the conference I sat in on eighteen sessions and hurriedly typed down my thoughts in [Obsidian](https://obsidian.md). What follows is a more readable form of my notes - tidied up and arranged day by day.  I have supplied a list of the talks at the end for the curious - you should be able to find some of them on YouTube (the [AWS Events channel](https://www.youtube.com/@AWSEventsChannel)).
+I spent the first week of December 2026 at AWS re:Invent, walking through winding carpeted corridors and shuttle-bussing between hotel ballrooms and conference centres of the Vegas Strip. Over five days of the conference I sat in on eighteen sessions and hurriedly typed down my thoughts in [Obsidian](https://obsidian.md). What follows is a more readable form of my notes - tidied up and arranged day by day.  I have supplied a list of the talks at the end for the curious, with YouTube links to the recordings where they are available.
 
 I focussed my time primarily on the talks on productionising LLMs. By Friday afternoon, one idea in particular had come up so frequently that it felt like the week's unofficial theme, across the talks from engineers and solutions architects and keynotes from the C-suite.  
 
@@ -187,23 +187,25 @@ It's an exciting time to be in the industry.  The frontier models are evolving a
 
 ## The talks
 
+Where a talk's title is a link, it goes to the recording on YouTube.  The rest had not been uploaded when I wrote this.
+
 | Day | Talk | Speakers |
 |---|---|---|
-| Mon | Deploying Frontier Voice Agents Privately on AWS (AIM118-S) | Nicolas Bernier (ElevenLabs) |
+| Mon | [Deploying Frontier Voice Agents Privately on AWS (AIM118-S)](https://www.youtube.com/watch?v=tl4lX7UWJd0) | Nicolas Bernier (ElevenLabs) |
 | Mon | Inside the engine that powers Bedrock inference at scale (INV517) | Anthony Liguori |
-| Mon | Data Prep to Deployment: How Tencent Games Scaled to 1,000 GPUs on SageMaker HyperPod (AIM343) | Tencent Games and AWS |
-| Mon | Trusting agents in production: end-to-end security with AgentCore (AIM370) | Evandro Franco, Guilherme Greco, Oscar Mekler |
+| Mon | [Data Prep to Deployment: How Tencent Games Scaled to 1,000 GPUs on SageMaker HyperPod (AIM343)](https://www.youtube.com/watch?v=6a4ZpKct6yA) | Tencent Games and AWS |
+| Mon | [Trusting agents in production: end-to-end security with AgentCore (AIM370)](https://www.youtube.com/watch?v=dblQnozBBeY) | Evandro Franco, Guilherme Greco, Oscar Mekler |
 | Tue | Virtualization Architecture Behind AgentCore's Runtime Security Model (INV525) | Marc Brooker |
-| Tue | Build nanochat models with PyTorch and Trainium: Easier than you think (AIM339) | Josh Longenecker, Pinak Panigrahi |
-| Tue | Twenty years of cloud architecture (ARC410) | Colm MacCárthaigh |
-| Wed | From proofs to production: Neurosymbolic AI and provable security (SEC425) | Byron Cook |
-| Wed | Visa: Building autonomous defense for payments security in the agentic AI era (IND3350) | Gaurav Priyolkar, Vaijayanti Korde, Luke Wilson |
+| Tue | [Build nanochat models with PyTorch and Trainium: Easier than you think (AIM339)](https://www.youtube.com/watch?v=M-zUTOkvbzM) | Josh Longenecker, Pinak Panigrahi |
+| Tue | [Twenty years of cloud architecture (ARC410)](https://www.youtube.com/watch?v=mr42NNbatpA) | Colm MacCárthaigh |
+| Wed | [From proofs to production: Neurosymbolic AI and provable security (SEC425)](https://www.youtube.com/watch?v=BHxlpZO3qBI) | Byron Cook |
+| Wed | [Visa: Building autonomous defense for payments security in the agentic AI era (IND3350)](https://www.youtube.com/watch?v=U-u1nGpLzyY) | Gaurav Priyolkar, Vaijayanti Korde, Luke Wilson |
 | Wed | Automating data pipelines with agentic AI and Apache Iceberg (ANT413) | Asif Abbasi, Utkarsh Mittal |
-| Wed | Building eval-driven observability for AI agents (COP401) | Sudhir Kumar, Raviteja Sunkavalli |
+| Wed | [Building eval-driven observability for AI agents (COP401)](https://www.youtube.com/watch?v=1ZCnuSRRn3Q) | Sudhir Kumar, Raviteja Sunkavalli |
 | Thu | Cost optimization for Amazon DynamoDB (DAT306) | John Terhune, Lee Hannigan |
 | Thu | Demystifying Aurora DSQL transactions and concurrency control (DAT417) | Aditya Samant, Mike Hershey |
-| Thu | Building mission-grade cyber defense agents, for the Army and beyond (IND220) | Tim Wilhoit, Brian Stucker, Jim Collins |
-| Thu | Apache Iceberg V4: Fast commits, smart metadata, and portable tables (OPN404) | Rishabh Bhatia, Shawn Chang |
+| Thu | [Building mission-grade cyber defense agents, for the Army and beyond (IND220)](https://www.youtube.com/watch?v=S9SBh1NQyQ4) | Tim Wilhoit, Brian Stucker, Jim Collins |
+| Thu | [Apache Iceberg V4: Fast commits, smart metadata, and portable tables (OPN404)](https://www.youtube.com/watch?v=Uea4tT8bpZQ) | Rishabh Bhatia, Shawn Chang |
 | Fri | Beyond Benchmarks: Evaluating AI Safety with Formal Guarantees (INV503) | Qian Hu |
 | Fri | Which customization compute? A decision approach for model fine-tuning (AIM362) | Jaewon Choi, Shashi Kiran |
-| Fri | Troubleshooting and recovering failed Amazon ECS deployments (CON340) | Mikhail Shapirov |
+| Fri | [Troubleshooting and recovering failed Amazon ECS deployments (CON340)](https://www.youtube.com/watch?v=gXaeoc7YFeQ) | Mikhail Shapirov |
