@@ -189,7 +189,7 @@ It's an exciting time to be in the industry.  The frontier models are evolving a
 
 Where a talk's title is a link, it goes to the recording on YouTube.  The rest had not been uploaded when I wrote this.
 
-| Day | Talk | Speakers |
+| Day | Talk (YouTube link) | Speakers |
 |---|---|---|
 | Mon | [Deploying Frontier Voice Agents Privately on AWS (AIM118-S)](https://www.youtube.com/watch?v=tl4lX7UWJd0) | Nicolas Bernier (ElevenLabs) |
 | Mon | Inside the engine that powers Bedrock inference at scale (INV517) | Anthony Liguori |
