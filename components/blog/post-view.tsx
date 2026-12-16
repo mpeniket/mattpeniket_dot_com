@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -263,15 +263,74 @@ const makeComponents = (post: Post): Components => ({
   ),
 });
 
-const PostView: React.FC<{ post: Post }> = ({ post }) => {
-  // Header text is white over the hero and cover, then becomes a solid bar.
-  const articleRef = useRef<HTMLElement>(null);
+/**
+ * The fixed header: white text over the hero and cover, then a solid bar once
+ * the article reaches it. It keeps its own scroll state so that the change
+ * re-renders these few links and nothing else on the page.
+ */
+const PostHeader: React.FC<{
+  articleRef: React.RefObject<HTMLElement | null>;
+}> = ({ articleRef }) => {
   const [solid, setSolid] = useState(false);
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", () => {
     const top = articleRef.current?.getBoundingClientRect().top ?? Infinity;
     setSolid(top <= 64);
   });
+
+  return (
+    <Box
+      component="header"
+      sx={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1100,
+        height: 64,
+        px: { xs: 2, md: 5 },
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        color: solid ? "text.primary" : "#fff",
+        bgcolor: solid ? "rgba(255,255,255,0.94)" : "transparent",
+        backdropFilter: solid ? "blur(8px)" : "none",
+        borderBottom: "1px solid",
+        borderColor: solid ? "divider" : "transparent",
+        transition: "background-color 0.3s, color 0.3s, border-color 0.3s",
+      }}
+    >
+      <Link
+        component={TransitionLink}
+        href="/"
+        underline="none"
+        sx={{
+          color: "inherit",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 1,
+          fontWeight: 600,
+        }}
+      >
+        <ArrowBackIcon fontSize="small" /> Matt Peniket
+      </Link>
+      <Link
+        component={TransitionLink}
+        href="/blog"
+        word="Blog"
+        kicker="All posts"
+        underline="none"
+        sx={{ color: "inherit", fontWeight: 600 }}
+      >
+        blog
+      </Link>
+    </Box>
+  );
+};
+
+const PostView: React.FC<{ post: Post }> = ({ post }) => {
+  const articleRef = useRef<HTMLElement>(null);
+  const components = useMemo(() => makeComponents(post), [post]);
 
   return (
     <Box
@@ -285,52 +344,7 @@ const PostView: React.FC<{ post: Post }> = ({ post }) => {
     >
       <ReadingProgress />
 
-      <Box
-        component="header"
-        sx={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 1100,
-          height: 64,
-          px: { xs: 2, md: 5 },
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          color: solid ? "text.primary" : "#fff",
-          bgcolor: solid ? "rgba(255,255,255,0.94)" : "transparent",
-          backdropFilter: solid ? "blur(8px)" : "none",
-          borderBottom: "1px solid",
-          borderColor: solid ? "divider" : "transparent",
-          transition: "background-color 0.3s, color 0.3s, border-color 0.3s",
-        }}
-      >
-        <Link
-          component={TransitionLink}
-          href="/"
-          underline="none"
-          sx={{
-            color: "inherit",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 1,
-            fontWeight: 600,
-          }}
-        >
-          <ArrowBackIcon fontSize="small" /> Matt Peniket
-        </Link>
-        <Link
-          component={TransitionLink}
-          href="/blog"
-          word="Blog"
-          kicker="All posts"
-          underline="none"
-          sx={{ color: "inherit", fontWeight: 600 }}
-        >
-          blog
-        </Link>
-      </Box>
+      <PostHeader articleRef={articleRef} />
 
       {/* Hero: blue panel that matches the curtain, so the transition lands on it. */}
       <Box
@@ -428,7 +442,7 @@ const PostView: React.FC<{ post: Post }> = ({ post }) => {
         <ReactMarkdown
           skipHtml
           remarkPlugins={[remarkGfm]}
-          components={makeComponents(post)}
+          components={components}
         >
           {post.content}
         </ReactMarkdown>

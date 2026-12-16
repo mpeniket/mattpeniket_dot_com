@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
+  useInView,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -131,6 +132,9 @@ export const PhotoRow: React.FC<{
     return () => ro.disconnect();
   }, []);
 
+
+  const near = useInView(ref, { once: true, margin: "800px 0px" });
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -185,6 +189,7 @@ export const PhotoRow: React.FC<{
                   src={item.src}
                   alt={item.caption}
                   fill
+                  loading={near ? "eager" : "lazy"}
                   quality={90}
                   sizes="(min-width: 900px) 560px, 400px"
                   style={{ objectFit: "cover" }}
