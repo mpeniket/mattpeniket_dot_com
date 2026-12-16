@@ -24,6 +24,8 @@ import Projects from "@/components/projects";
 import Publications from "@/components/publications";
 import Skills from "@/components/skills";
 import Certifications from "@/components/certifications";
+import TransitionLink from "@/components/transition/transition-link";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 // @ts-ignore
 import profilePic from "@/public/matt_peniket_v2.jpeg";
 
@@ -100,6 +102,8 @@ const ContactList: React.FC = () => (
     })}
   </Box>
 );
+
+const BLOG = { href: "/blog", word: "Blog", kicker: "Matt Peniket" };
 
 const ProfilePage: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -279,6 +283,25 @@ const ProfilePage: React.FC = () => {
                 </Button>
               );
             })}
+            <Button
+              component={TransitionLink}
+              {...BLOG}
+              onClick={() => setDrawerOpen(false)}
+              endIcon={<ArrowOutwardIcon />}
+              sx={{
+                justifyContent: "flex-start",
+                color: "#fff",
+                textTransform: "lowercase",
+                fontSize: "1.75rem",
+                fontWeight: 700,
+                px: 0,
+                py: 1,
+                mt: 2,
+                borderTop: "1px solid rgba(255,255,255,0.3)",
+              }}
+            >
+              blog
+            </Button>
           </Box>
         </Drawer>
       </Box>
@@ -400,6 +423,25 @@ const ProfilePage: React.FC = () => {
               </Button>
             );
           })}
+          <Button
+            component={TransitionLink}
+            {...BLOG}
+            endIcon={<ArrowOutwardIcon sx={{ fontSize: "1rem !important" }} />}
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              my: 1.25,
+              ml: 1,
+              textTransform: "lowercase",
+              fontSize: "0.95rem",
+              fontWeight: 700,
+              color: "#fff",
+              bgcolor: "primary.main",
+              "&:hover": { bgcolor: "primary.dark" },
+            }}
+          >
+            blog
+          </Button>
         </Box>
 
         <Container maxWidth="md" sx={{ px: { md: 6, lg: 8 }, pt: 8, ...focusSx }}>

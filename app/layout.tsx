@@ -5,6 +5,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import theme from './styles/theme';
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import RouteTransitionProvider from '@/components/transition/route-transition';
 import './globals.css';
 
 const sans = Schibsted_Grotesk({
@@ -14,6 +15,7 @@ const sans = Schibsted_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://mattpeniket.com'),
   title: 'Matt Peniket',
   description: 'Matt Peniket – Software / Platform Engineer (AI), London',
 };
@@ -34,7 +36,7 @@ export default function RootLayout({
           <Analytics />
           <SpeedInsights />
           <CssBaseline />
-          {children}
+          <RouteTransitionProvider>{children}</RouteTransitionProvider>
         </ThemeProvider>
       </body>
     </html>
