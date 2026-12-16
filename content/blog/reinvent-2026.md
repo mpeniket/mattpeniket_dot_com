@@ -38,7 +38,7 @@ In the questions afterwards someone asked about slow tool calls, and how that is
 
 ### Amazon Bedrock's infrastructure under the hood
 
-This was my favourite session of the week.  It built up the problem of serving large models to millions of callers.  This was a level 500 (distinguished) talk with a Distinguished Engineer and VP as the speaker - Anthony Liguori.  
+This was my favourite session of the week.  It built up the problem of serving large models to millions of callers.  This was a level 500 (distinguished) talk with a Distinguished Engineer and VP as the speaker - Anthony Liguori.  His team rebuilt a critical part of this engine with Kiro, AWS's agentic coding tool: [six senior engineers shipped about 100,000 lines of Rust in 76 days](https://kiro.dev/case-studies/bedrock/), work first scoped for thirty engineers over twelve to eighteen months.
 
 Inference has two phases with conflicting demands: prefill reads the whole prompt at once and keeps the GPU's units fully occupied, whilst decode produces one token at a time and spends most of its effort fetching from memory while those same units sit idle.  For a good explainer, see [the chapter on inference mechanics](https://www.baseten.co/inference-engineering/book/02-models/llm-inference-mechanics/) in Baseten's free book _Inference Engineering_.  When you put both of these functions on one machine then they effectively block each other, with a long prompt holding up everyone else's output.  The remedy?  So-called [_disaggregation_](https://www.baseten.co/inference-engineering/book/05-techniques/disaggregation/): with separate fleets of nodes for prefill and decode with requests batched continuously on the decode side.
 
