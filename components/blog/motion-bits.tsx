@@ -11,6 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { Box, Typography } from "@mui/material";
+import { keyframes } from "@mui/material/styles";
 import type { ImageSize } from "@/lib/posts";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -101,13 +102,45 @@ export const Figure: React.FC<{
   );
 };
 
+const drift = keyframes`
+  from { transform: translateX(clamp(0px, calc((100% - 100vw) * 0.1), 80px)); }
+  to { transform: translateX(min(0px, calc(100vw - 100%))); }
+`;
+
+/** Splits photos into two runs of roughly equal total width, keeping order. */
+const splitInTwo = <T,>(items: T[], widthOf: (item: T) => number): T[][] => {
+  if (items.length < 4) return [items];
+  const total = items.reduce((sum, item) => sum + widthOf(item), 0);
+  let best = 1;
+  let bestGap = Infinity;
+  let run = 0;
+  for (let i = 0; i < items.length - 1; i++) {
+    run += widthOf(items[i]);
+    const gap = Math.abs(total - 2 * run);
+    if (gap < bestGap) {
+      bestGap = gap;
+      best = i + 1;
+    }
+  }
+  return [items.slice(0, best), items.slice(best)];
+};
+
 /**
  * A full-width row of photos that drifts sideways as you scroll down past it,
  * so the whole row crosses the screen. The drift is its only motion and the
  * row itself cannot be scrolled or swiped. Written in markdown as a ```gallery
  * block, one "/src.jpg | description" per line; the description is the alt
- * text and is not shown. With reduced motion the photos
- * wrap onto several still lines instead.
+ * text and is not shown.
+ *
+ * On phones the photos sit in two shorter lines. One long line would have to
+ * travel about twice as fast as the page to cross a narrow screen; two lines
+ * move at under half the page's speed.
+ *
+ * Where the browser supports scroll-driven CSS animations the drift runs
+ * there, in step with the scroll itself, and overrides the inline transform.
+ * Elsewhere framer-motion drives it from scroll events, which on phones
+ * arrive a little after the page moves.
+ * With reduced motion the photos wrap onto several still lines instead.
  */
 export const PhotoRow: React.FC<{
   items: { src: string; caption: string }[];
@@ -132,7 +165,9 @@ export const PhotoRow: React.FC<{
     return () => ro.disconnect();
   }, []);
 
-
+  // Photos past the edge of the screen are clipped, so the browser's own lazy
+  // loading would fetch each one only as it slides into view and it would pop
+  // in late. Fetch the whole row shortly before it arrives instead.
   const near = useInView(ref, { once: true, margin: "800px 0px" });
 
   const { scrollYProgress } = useScroll({
@@ -145,12 +180,20 @@ export const PhotoRow: React.FC<{
     reduce ? [0, 0] : [Math.min(80, overflow * 0.1), -overflow],
   );
 
+  const ratio = (src: string) => {
+    const size = images[src] ?? { width: 1200, height: 1600 };
+    return size.width / size.height;
+  };
+  const lines = splitInTwo(items, (item) => ratio(item.src));
+
   return (
     <Box
       ref={ref}
       component="section"
       aria-label="Photos"
       sx={{
+        "--photo-h": { xs: "200px", md: "420px" },
+        "--photo-gap": { xs: "10px", md: "20px" },
         // Break out of the text column to the full viewport width.
         width: "100vw",
         position: "relative",
@@ -161,28 +204,54 @@ export const PhotoRow: React.FC<{
         py: 1,
       }}
     >
-      <motion.div
+      <Box
+        component={motion.div}
         ref={track}
-        style={{
-          x,
+        style={{ x }}
+        sx={{
           display: "flex",
-          flexWrap: reduce ? "wrap" : "nowrap",
-          justifyContent: reduce ? "center" : "flex-start",
-          gap: 20,
-          width: reduce ? "100%" : "max-content",
-          paddingInline: 48,
+          gap: "var(--photo-gap)",
+          px: { xs: 2, md: 6 },
+          ...(reduce
+            ? { flexWrap: "wrap", justifyContent: "center", width: "100%" }
+            : {
+                flexDirection: { xs: "column", md: "row" },
+                width: "max-content",
+                minWidth: "100%",
+                "@media (prefers-reduced-motion: no-preference)": {
+                  "@supports (animation-timeline: view())": {
+                    animation: `${drift} linear both`,
+                    animationTimeline: "view()",
+                    animationRange: "cover 10% cover 90%",
+                  },
+                },
+              }),
         }}
       >
-        {items.map((item) => {
-          const size = images[item.src] ?? { width: 1200, height: 1600 };
-          return (
-            <figure key={item.src} style={{ margin: 0, flexShrink: 0 }}>
+        {lines.map((line, i) => (
+          <Box
+            key={i}
+            sx={{
+              // One line on wide screens: the wrapper disappears and every
+              // photo sits directly in the row.
+              display: reduce ? "contents" : { xs: "flex", md: "contents" },
+              gap: "var(--photo-gap)",
+            }}
+          >
+            {line.map((item) => (
               <Box
+                component="figure"
+                key={item.src}
                 sx={{
-                  height: { xs: 300, md: 420 },
-                  aspectRatio: `${size.width} / ${size.height}`,
+                  m: 0,
                   position: "relative",
                   overflow: "hidden",
+                  height: "var(--photo-h)",
+                  // Lines stretch to the same length on phones.
+                  flex: reduce
+                    ? "0 0 auto"
+                    : { xs: "1 0 auto", md: "0 0 auto" },
+                  width: `calc(var(--photo-h) * ${ratio(item.src).toFixed(4)})`,
                 }}
               >
                 <Image
@@ -195,10 +264,10 @@ export const PhotoRow: React.FC<{
                   style={{ objectFit: "cover" }}
                 />
               </Box>
-            </figure>
-          );
-        })}
-      </motion.div>
+            ))}
+          </Box>
+        ))}
+      </Box>
     </Box>
   );
 };

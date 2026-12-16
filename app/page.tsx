@@ -190,10 +190,30 @@ const ProfilePage: React.FC = () => {
           >
             {scrolled ? activeSection : ""}
           </Typography>
+          {/* The blog link stays in view on phones; the rest is in the menu. */}
+          <Button
+            component={TransitionLink}
+            {...BLOG}
+            endIcon={<ArrowOutwardIcon sx={{ fontSize: "1rem !important" }} />}
+            sx={{
+              ml: scrolled ? 0 : "auto",
+              mr: 0.5,
+              px: 1.75,
+              minHeight: 36,
+              textTransform: "lowercase",
+              fontSize: "0.95rem",
+              fontWeight: 700,
+              color: "primary.main",
+              bgcolor: "#fff",
+              "&:hover": { bgcolor: "rgba(255,255,255,0.88)" },
+            }}
+          >
+            blog
+          </Button>
           <IconButton
             aria-label="Open section menu"
             onClick={() => setDrawerOpen(true)}
-            sx={{ color: "#fff", ml: scrolled ? 0 : "auto" }}
+            sx={{ color: "#fff" }}
           >
             <MenuIcon />
           </IconButton>
