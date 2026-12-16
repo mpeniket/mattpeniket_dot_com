@@ -7,8 +7,6 @@ import {
   Typography,
   Button,
   Container,
-  useMediaQuery,
-  Theme,
   Drawer,
   IconButton,
   Link,
@@ -110,10 +108,6 @@ const ProfilePage: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState<string>(sections[0]);
 
-  const isMobile = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down("md")
-  );
-
   // Active section = the last one whose top is above a third of the way down
   // the screen, or the last section once the page is scrolled to the bottom.
   useEffect(() => {
@@ -124,11 +118,11 @@ const ProfilePage: React.FC = () => {
       setActiveSection(
         atBottom
           ? sections[sections.length - 1]
-          : sections.findLast(
+          : (sections.findLast(
               (id) =>
                 document.getElementById(id)!.getBoundingClientRect().top <=
-                window.innerHeight / 3
-            ) ?? sections[0]
+                window.innerHeight / 3,
+            ) ?? sections[0]),
       );
     };
     onScroll();
@@ -158,178 +152,177 @@ const ProfilePage: React.FC = () => {
 
   const scrolled = scrollProgress > 0.04;
 
-  if (isMobile) {
-    return (
-      <Box minHeight="100vh">
-        <Box
-          component="header"
+  return (
+    <Box minHeight="100vh">
+      <Box
+        component="header"
+        sx={{
+          position: "sticky",
+          top: 0,
+          zIndex: 1100,
+          bgcolor: "primary.main",
+          color: "#fff",
+          height: 56,
+          px: 2,
+          display: { xs: "flex", md: "none" },
+          alignItems: "center",
+        }}
+      >
+        <Typography
           sx={{
-            position: "sticky",
-            top: 0,
-            zIndex: 1100,
-            bgcolor: "primary.main",
-            color: "#fff",
-            height: 56,
-            px: 2,
-            display: "flex",
-            alignItems: "center",
+            fontWeight: 600,
+            opacity: scrolled ? 1 : 0,
+            transition: "opacity 0.2s",
           }}
         >
-          <Typography
-            sx={{
-              fontWeight: 600,
-              opacity: scrolled ? 1 : 0,
-              transition: "opacity 0.2s",
-            }}
+          Matt Peniket
+        </Typography>
+        <Typography
+          component="span"
+          sx={{ fontSize: "0.875rem", opacity: 0.8, ml: "auto", mr: 1 }}
+        >
+          {scrolled ? activeSection : ""}
+        </Typography>
+        {/* The blog link stays in view on phones; the rest is in the menu. */}
+        <Button
+          component={TransitionLink}
+          {...BLOG}
+          endIcon={<ArrowOutwardIcon sx={{ fontSize: "1rem !important" }} />}
+          sx={{
+            ml: scrolled ? 0 : "auto",
+            mr: 0.5,
+            px: 1.75,
+            minHeight: 36,
+            textTransform: "lowercase",
+            fontSize: "0.95rem",
+            fontWeight: 700,
+            color: "primary.main",
+            bgcolor: "#fff",
+            "&:hover": { bgcolor: "rgba(255,255,255,0.88)" },
+          }}
+        >
+          blog
+        </Button>
+        <IconButton
+          aria-label="Open section menu"
+          onClick={() => setDrawerOpen(true)}
+          sx={{ color: "#fff" }}
+        >
+          <MenuIcon />
+        </IconButton>
+      </Box>
+
+      <Box
+        sx={{
+          display: { xs: "block", md: "none" },
+          bgcolor: "primary.main",
+          color: "#fff",
+          px: 3,
+          pt: 2,
+          pb: 4,
+        }}
+      >
+        <Typography
+          component="h1"
+          sx={{
+            fontSize: "clamp(1.875rem, 8vw, 2.375rem)",
+            fontWeight: 700,
+            lineHeight: 0.92,
+            letterSpacing: "-0.04em",
+            mb: 2,
+          }}
+        >
+          Matt
+          <br />
+          Peniket
+        </Typography>
+        <Typography sx={{ fontSize: "1.05rem", fontWeight: 500 }}>
+          {ROLE}
+        </Typography>
+        <Typography sx={{ opacity: 0.75, mb: 3 }}>{STACK}</Typography>
+        <Box
+          sx={{
+            position: "relative",
+            width: "100%",
+            aspectRatio: "4 / 3",
+            mb: 3,
+          }}
+        >
+          <Image
+            src={profilePic}
+            alt="Matt Peniket standing among pine trees"
+            fill
+            fetchPriority="high"
+            sizes="100vw"
+            style={{ objectFit: "cover", objectPosition: "50% 60%" }}
+          />
+        </Box>
+        <ContactList />
+      </Box>
+
+      <Drawer
+        anchor="right"
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        PaperProps={{
+          sx: { width: "78vw", bgcolor: "primary.main", color: "#fff" },
+        }}
+      >
+        <Box sx={{ display: "flex", justifyContent: "flex-end", p: 1 }}>
+          <IconButton
+            aria-label="Close section menu"
+            onClick={() => setDrawerOpen(false)}
+            sx={{ color: "#fff" }}
           >
-            Matt Peniket
-          </Typography>
-          <Typography
-            component="span"
-            sx={{ fontSize: "0.875rem", opacity: 0.8, ml: "auto", mr: 1 }}
-          >
-            {scrolled ? activeSection : ""}
-          </Typography>
-          {/* The blog link stays in view on phones; the rest is in the menu. */}
+            <CloseIcon />
+          </IconButton>
+        </Box>
+        <Box component="nav" sx={{ display: "grid", px: 3 }}>
+          {sections.map((section) => {
+            const active = activeSection === section;
+            return (
+              <Button
+                key={section}
+                href={`#${section}`}
+                onClick={() => setDrawerOpen(false)}
+                aria-current={active ? "true" : undefined}
+                sx={{
+                  justifyContent: "flex-start",
+                  color: "#fff",
+                  textTransform: "lowercase",
+                  fontSize: "1.75rem",
+                  fontWeight: active ? 700 : 400,
+                  opacity: active ? 1 : 0.7,
+                  px: 0,
+                  py: 1,
+                }}
+              >
+                {section}
+              </Button>
+            );
+          })}
           <Button
             component={TransitionLink}
             {...BLOG}
-            endIcon={<ArrowOutwardIcon sx={{ fontSize: "1rem !important" }} />}
+            onClick={() => setDrawerOpen(false)}
+            endIcon={<ArrowOutwardIcon />}
             sx={{
-              ml: scrolled ? 0 : "auto",
-              mr: 0.5,
-              px: 1.75,
-              minHeight: 36,
+              justifyContent: "flex-start",
+              color: "#fff",
               textTransform: "lowercase",
-              fontSize: "0.95rem",
+              fontSize: "1.75rem",
               fontWeight: 700,
-              color: "primary.main",
-              bgcolor: "#fff",
-              "&:hover": { bgcolor: "rgba(255,255,255,0.88)" },
+              px: 0,
+              py: 1,
+              mt: 2,
+              borderTop: "1px solid rgba(255,255,255,0.3)",
             }}
           >
             blog
           </Button>
-          <IconButton
-            aria-label="Open section menu"
-            onClick={() => setDrawerOpen(true)}
-            sx={{ color: "#fff" }}
-          >
-            <MenuIcon />
-          </IconButton>
         </Box>
+      </Drawer>
 
-        <Box
-          sx={{ bgcolor: "primary.main", color: "#fff", px: 3, pt: 2, pb: 4 }}
-        >
-          <Typography
-            component="h1"
-            sx={{
-              fontSize: "clamp(1.875rem, 8vw, 2.375rem)",
-              fontWeight: 700,
-              lineHeight: 0.92,
-              letterSpacing: "-0.04em",
-              mb: 2,
-            }}
-          >
-            Matt
-            <br />
-            Peniket
-          </Typography>
-          <Typography sx={{ fontSize: "1.05rem", fontWeight: 500 }}>
-            {ROLE}
-          </Typography>
-          <Typography sx={{ opacity: 0.75, mb: 3 }}>{STACK}</Typography>
-          <Box
-            sx={{
-              position: "relative",
-              width: "100%",
-              aspectRatio: "4 / 3",
-              mb: 3,
-            }}
-          >
-            <Image
-              src={profilePic}
-              alt="Matt Peniket standing among pine trees"
-              fill
-              priority
-              sizes="100vw"
-              style={{ objectFit: "cover", objectPosition: "50% 60%" }}
-            />
-          </Box>
-          <ContactList />
-        </Box>
-
-        <Container sx={{ px: 3, ...focusSx }}>{renderSections()}</Container>
-
-        <Drawer
-          anchor="right"
-          open={drawerOpen}
-          onClose={() => setDrawerOpen(false)}
-          PaperProps={{
-            sx: { width: "78vw", bgcolor: "primary.main", color: "#fff" },
-          }}
-        >
-          <Box sx={{ display: "flex", justifyContent: "flex-end", p: 1 }}>
-            <IconButton
-              aria-label="Close section menu"
-              onClick={() => setDrawerOpen(false)}
-              sx={{ color: "#fff" }}
-            >
-              <CloseIcon />
-            </IconButton>
-          </Box>
-          <Box component="nav" sx={{ display: "grid", px: 3 }}>
-            {sections.map((section) => {
-              const active = activeSection === section;
-              return (
-                <Button
-                  key={section}
-                  href={`#${section}`}
-                  onClick={() => setDrawerOpen(false)}
-                  aria-current={active ? "true" : undefined}
-                  sx={{
-                    justifyContent: "flex-start",
-                    color: "#fff",
-                    textTransform: "lowercase",
-                    fontSize: "1.75rem",
-                    fontWeight: active ? 700 : 400,
-                    opacity: active ? 1 : 0.7,
-                    px: 0,
-                    py: 1,
-                  }}
-                >
-                  {section}
-                </Button>
-              );
-            })}
-            <Button
-              component={TransitionLink}
-              {...BLOG}
-              onClick={() => setDrawerOpen(false)}
-              endIcon={<ArrowOutwardIcon />}
-              sx={{
-                justifyContent: "flex-start",
-                color: "#fff",
-                textTransform: "lowercase",
-                fontSize: "1.75rem",
-                fontWeight: 700,
-                px: 0,
-                py: 1,
-                mt: 2,
-                borderTop: "1px solid rgba(255,255,255,0.3)",
-              }}
-            >
-              blog
-            </Button>
-          </Box>
-        </Drawer>
-      </Box>
-    );
-  }
-
-  return (
-    <Box display="flex" minHeight="100vh">
       <Box
         component="aside"
         sx={{
@@ -340,7 +333,7 @@ const ProfilePage: React.FC = () => {
           width: "45%",
           bgcolor: "primary.main",
           color: "#fff",
-          display: "flex",
+          display: { xs: "none", md: "flex" },
           flexDirection: "column",
           justifyContent: "space-between",
           p: { md: 5, lg: 7 },
@@ -392,7 +385,7 @@ const ProfilePage: React.FC = () => {
               src={profilePic}
               alt="Matt Peniket standing among pine trees"
               fill
-              priority
+              fetchPriority="high"
               sizes="20vw"
               style={{ objectFit: "cover", objectPosition: "48% 50%" }}
             />
@@ -400,7 +393,7 @@ const ProfilePage: React.FC = () => {
         </Box>
       </Box>
 
-      <Box sx={{ width: "55%", ml: "45%" }}>
+      <Box sx={{ width: { md: "55%" }, ml: { md: "45%" } }}>
         <Box
           component="nav"
           sx={{
@@ -415,7 +408,7 @@ const ProfilePage: React.FC = () => {
             backdropFilter: "blur(8px)",
             borderBottom: "1px solid",
             borderColor: "divider",
-            display: "flex",
+            display: { xs: "none", md: "flex" },
             px: 3,
           }}
         >
@@ -464,7 +457,10 @@ const ProfilePage: React.FC = () => {
           </Button>
         </Box>
 
-        <Container maxWidth="md" sx={{ px: { md: 6, lg: 8 }, pt: 8, ...focusSx }}>
+        <Container
+          maxWidth="md"
+          sx={{ px: { xs: 3, md: 6, lg: 8 }, pt: { xs: 0, md: 8 }, ...focusSx }}
+        >
           {renderSections()}
         </Container>
       </Box>
