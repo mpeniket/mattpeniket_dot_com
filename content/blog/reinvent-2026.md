@@ -157,7 +157,7 @@ The final talk of the day came from two AWS engineers who work on Apache Iceberg
 
 ### Evaluating AI safety with formal guarantees
 
-Friday began with Qian Hu of Amazon making the case for certifying models instead of benchmarking them. Benchmarks replay a fixed set of attack prompts. The method presented, C3LLM, samples whole conversations from a defined distribution and puts a statistical bound on how likely a model is to give a catastrophic answer, such as help with a bioweapon or a cyberattack. Every frontier model tested carried real risk over multi-turn conversations, though the spread was wide. Claude Sonnet 4 and Amazon's Nova Premier came out safest, while DeepSeek-R1's lower bound passed 70% for cybercrime.
+Friday began with Qian Hu of Amazon making the case for certifying models instead of benchmarking them. Benchmarks replay a fixed set of attack prompts. The method presented, C3LLM, samples whole conversations from a defined distribution and puts a statistical bound on how likely a model is to give a catastrophic answer, such as help with a bioweapon or a cyberattack. Every model tested carried real risk over multi-turn conversations, though the spread was wide.
 
 For more info, see [the paper](https://arxiv.org/abs/2510.03969) and [GitHub repo](https://github.com/uiuc-focal-lab/C3LLM).
 
