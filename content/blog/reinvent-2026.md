@@ -46,7 +46,7 @@ The routing system was subtler and more complex than vanilla load balancing, whe
 
 Under heavy load a system like this can tip into collapse. As hosts fill up, requests spill onto hosts that lack their prefix, each of those costs a full recomputation, and the extra work slows the fleet further, so every request costs more than the last. Shedding load early and deliberately protects the work that matters, an idea AWS explains in its Builders' Library article [Using load shedding to avoid overload](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/).
 
-Capacity planning made up the rest of the hour. New models arrive constantly, their weights take minutes to load and demand can move to a newcomer within days of its release. Reactive autoscaling copes badly with all of that. Bedrock replaced it with a planner that scores the shape of the fleet against demand forecasts and proposes better arrangements, weighing the cost of moving hosts from one model to another. I came away with a much clearer picture of what sits behind the latency figures I see from an API.
+Capacity planning made up the rest of the hour. New models arrive constantly, their weights take minutes to load and demand can move to a newcomer within days of its release. Reactive autoscaling copes badly with all of that. Bedrock replaced it with a planner that scores the shape of the fleet against demand forecasts and proposes better arrangements, weighing the cost of moving hosts from one model to another.
 
 ### Tencent Games on SageMaker HyperPod
 
