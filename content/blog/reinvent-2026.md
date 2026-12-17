@@ -26,7 +26,7 @@ In short, an LLM is a probabilistic component.  The engineering worth studying a
 
 ## Monday
 
-### Voice agents behind your own firewall
+### Voice agents in your own VPC
 
 After finding my way from the MGM Grand monorail station, through the maze out of the hotel and carpark, a quality cooked breakfast in the warehouse-esque dining hall awaited.  
 
